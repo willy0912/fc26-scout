@@ -799,7 +799,7 @@ function filtered(){
   const pgPos=POS_GROUPS.find(g=>g.k===state.pg)?.pos||null;
   let out=PLAYERS.filter(p=>{
     if(state.hideNoData && p.noData) return false;
-    if(q && !(p.name.toLowerCase().includes(q)||teamHit(p.club,q)||p.league.toLowerCase().includes(q)||p.nat.toLowerCase().includes(q)||p.pos.toLowerCase().includes(q)||p.roleText.toLowerCase().includes(q))) return false;
+    if(q && !(p.name.toLowerCase().includes(q)||teamHit(p.club,q)||leagueHit(p.league,q)||p.nat.toLowerCase().includes(q)||p.pos.toLowerCase().includes(q)||p.roleText.toLowerCase().includes(q))) return false;
     if(pgPos && !p.pos.split(',').some(x=>pgPos.includes(x.trim().toLowerCase()))) return false;
     if(state.pos && !p.pos.split(',').some(x=>x.trim().toLowerCase()===state.pos.toLowerCase()) && p.clubPos.toLowerCase()!==state.pos.toLowerCase()) return false;
     if(state.role || state.roleLvl){
@@ -1279,13 +1279,47 @@ const TEAM_ALIAS={
  'Changchun Yatai':['长春亚泰','亚泰'],'Henan FC':['河南队','河南'],'Qingdao West Coast FC':['青岛西海岸','西海岸'],'Qingdao Hainiu FC':['青岛海牛','海牛'],
  'Shenzhen Peng City':['深圳新鹏城','新鹏城'],'Dalian Yingbo':['大连英博','英博'],'Meizhou Hakka':['梅州客家','客家'],'Yunnan Yukun':['云南玉昆','玉昆'],
  'FC Seoul':['首尔FC','首尔'],'Ulsan HD FC':['蔚山HD','蔚山','蔚山现代'],'Jeonbuk Hyundai Motors':['全北现代','全北'],'Pohang Steelers':['浦项制铁','浦项'],'Gimcheon Sangmu FC':['金泉尚武','尚武'],
- 'Daegu FC':['大邱FC','大邱'],'Jeju United FC':['济州联','济州'],'Suwon FC':['水原FC','水原'],'Gangwon FC':['江原FC','江原'],'Daejeon Citizen':['大田市民','大田'],'FC Anyang':['安养FC','安养'],'Gwangju FC':['光州FC','光州']};
+ 'Daegu FC':['大邱FC','大邱'],'Jeju United FC':['济州联','济州'],'Suwon FC':['水原FC','水原'],'Gangwon FC':['江原FC','江原'],'Daejeon Citizen':['大田市民','大田'],'FC Anyang':['安养FC','安养'],'Gwangju FC':['光州FC','光州'],
+ /* 英格兰足球联赛 92 队：英冠 / 英甲 / 英乙（英超在上方已收录）+ 常用简称 */
+ 'Sheffield United':['谢菲尔德联','谢菲联'],'Millwall FC':['米尔沃尔'],'Portsmouth':['朴茨茅斯'],'Wrexham':['雷克瑟姆','韦克斯汉姆'],
+ 'Norwich City':['诺维奇'],'Queens Park Rangers':['女王公园巡游者','女王公园','QPR'],'Oxford United':['牛津联'],'Southampton':['南安普顿','圣徒'],
+ 'Leicester City':['莱斯特城','莱斯特','狐狸城'],'Watford':['沃特福德'],'Bristol City':['布里斯托尔城','布里斯托城'],'Hull City':['赫尔城'],
+ 'Preston North End':['普雷斯顿'],'Blackburn Rovers':['布莱克本','布莱克本流浪者'],'Stoke City':['斯托克城'],'Ipswich Town':['伊普斯维奇','拖拉机男孩'],
+ 'Birmingham City':['伯明翰'],'Sheffield Wednesday':['谢周三','谢菲尔德星期三'],'Derby County':['德比郡'],'Middlesbrough':['米德尔斯堡','米堡'],
+ 'Swansea City':['斯旺西'],'West Bromwich Albion':['西布罗姆维奇','西布朗','西布朗维奇'],'Charlton Athletic':['查尔顿'],'Coventry City':['考文垂'],
+ 'Peterborough United':['彼得堡联','彼得伯勒联'],'Exeter City':['埃克塞特城','埃克塞特'],'Reading FC':['雷丁'],'Bolton Wanderers':['博尔顿'],
+ 'Luton Town':['卢顿'],'Rotherham United':['罗瑟汉姆'],'Wigan Athletic':['维冈竞技','维冈'],'Bradford City':['布拉德福德城','布拉德福德'],
+ 'Lincoln City':['林肯城'],'Stevenage':['斯蒂夫尼奇','斯特夫尼奇'],'Burton Albion':['伯顿阿尔比恩','伯顿'],'Wycombe Wanderers':['韦康比流浪者','韦康比'],
+ 'Huddersfield Town':['哈德斯菲尔德','哈镇'],'Port Vale':['维尔港','韦尔港'],'Stockport County':['斯托克港'],'Northampton Town':['北安普顿'],
+ 'Barnsley':['巴恩斯利'],'Plymouth Argyle':['普利茅斯'],'Leyton Orient':['莱顿东方'],'AFC Wimbledon':['AFC温布尔登','温布尔登'],
+ 'Doncaster Rovers':['唐卡斯特','唐卡斯特流浪者'],'Cardiff City':['卡迪夫城','加的夫城'],'Mansfield Town':['曼斯菲尔德'],'Blackpool FC':['布莱克浦'],
+ 'Crewe Alexandra':['克鲁亚历山德拉','克鲁'],'Crawley Town':['克劳利'],'Cheltenham Town':['切尔滕纳姆'],'Barnet':['巴尼特'],'Accrington Stanley':['阿克灵顿','阿克灵顿斯坦利'],
+ 'Gillingham':['吉灵厄姆','吉林汉姆'],'Walsall':['沃尔索尔'],'Oldham Athletic':['奥尔德姆','奥尔德姆竞技'],'Colchester United':['科尔切斯特联','科尔切斯特'],
+ 'Milton Keynes Dons':['米尔顿凯恩斯','米尔顿'],'Notts County':['诺茨郡'],'Grimsby Town':['格里姆斯比','格林斯比'],'Salford City':['索尔福德','索尔福德城'],
+ 'Newport County':['纽波特郡','纽波特'],'Fleetwood Town':['弗利特伍德'],'Chesterfield':['切斯特菲尔德'],'Cambridge United':['剑桥联'],
+ 'Bromley':['布罗姆利'],'Swindon Town':['斯温顿','斯文顿'],'Harrogate Town':['哈罗盖特'],'Bristol Rovers':['布里斯托尔流浪者','布里斯托流浪','布里斯托流浪者'],
+ 'Barrow':['巴罗'],'Tranmere Rovers':['特兰米尔','特兰米尔流浪者'],'Shrewsbury Town':['什鲁斯伯里','舒兹伯利']};
+const LEAGUE_ALIAS={
+ 'Premier League':['英超'],'Championship':['英冠'],'League One':['英甲'],'League Two':['英乙'],
+ 'La Liga':['西甲'],'La Liga 2':['西乙'],'Bundesliga':['德甲'],'2. Bundesliga':['德乙'],
+ 'Serie A':['意甲'],'Serie B':['意乙'],'Ligue 1':['法甲'],'Ligue 2':['法乙'],
+ 'Primeira Liga':['葡超'],'Eredivisie':['荷甲'],'Premiership':['苏超'],'Süper Lig':['土超'],
+ 'Major League Soccer':['美职联','MLS'],'K League 1':['K联赛','韩K联'],'Liga Profesional de Fútbol':['阿甲'],
+ 'Série A':['巴甲'],'Allsvenskan':['瑞典超'],'Eliteserien':['挪超'],'Ekstraklasa':['波兰甲','波超'],
+ 'Superliga':['丹超'],'Veikkausliiga':['芬超'],'Hrvatska nogometna liga':['克罗地亚甲','克甲'],'Nemzeti Bajnokság I':['匈甲'],'První liga':['捷克甲']};
+const LEAGUE_ORDER=['Premier League','Championship','League One','League Two','La Liga','La Liga 2','Bundesliga','2. Bundesliga','Serie A','Serie B','Ligue 1','Ligue 2','Primeira Liga','Eredivisie','Süper Lig','Premiership','K League 1','Liga Profesional de Fútbol','Série A','Major League Soccer','Super League'];
 const CLUB_CN={};
 Object.entries(TEAM_ALIAS).forEach(([k,v])=>CLUB_CN[k]=v[0]);
 function teamHit(club,q){
   if(!club) return false;
   if(club.toLowerCase().includes(q)) return true;
   const al=TEAM_ALIAS[club];
+  return !!al && al.some(a=>a.toLowerCase().includes(q));
+}
+function leagueHit(league,q){
+  if(!league) return false;
+  if(league.toLowerCase().includes(q)) return true;
+  const al=LEAGUE_ALIAS[league];
   return !!al && al.some(a=>a.toLowerCase().includes(q));
 }
 const SLOT_KEYS={
@@ -1305,13 +1339,27 @@ const teamClubs=[...new Set(PLAYERS.map(p=>p.club).filter(Boolean))].sort((a,b)=
 });
 const teamSel=document.getElementById('sqTeam');
 const teamQ=document.getElementById('sqTeamQ');
+const TEAM_LEAGUE={};
+PLAYERS.forEach(p=>{if(p.club&&!TEAM_LEAGUE[p.club])TEAM_LEAGUE[p.club]=p.league||'';});
+function teamOption(c){const o=document.createElement('option');o.value=c;o.textContent=CLUB_CN[c]?c+' · '+CLUB_CN[c]:c;return o;}
 function fillTeamOptions(){
   const q=teamQ.value.trim().toLowerCase();
-  const list=q?teamClubs.filter(c=>teamHit(c,q)):teamClubs;
+  const list=q?teamClubs.filter(c=>teamHit(c,q)||leagueHit(TEAM_LEAGUE[c]||'',q)):teamClubs;
   const prev=teamSel.value;
   teamSel.innerHTML='';
   if(!list.length){const o=document.createElement('option');o.value='';o.textContent='没有匹配的球队';teamSel.appendChild(o);return;}
-  list.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=CLUB_CN[c]?c+' · '+CLUB_CN[c]:c;teamSel.appendChild(o);});
+  const groups=new Map();
+  list.forEach(c=>{const lg=TEAM_LEAGUE[c]||'其他';if(!groups.has(lg))groups.set(lg,[]);groups.get(lg).push(c);});
+  [...groups.keys()].sort((x,y)=>{
+    const ix=LEAGUE_ORDER.indexOf(x), iy=LEAGUE_ORDER.indexOf(y);
+    if(ix>=0||iy>=0)return (ix<0?999:ix)-(iy<0?999:iy);
+    return x.localeCompare(y);
+  }).forEach(lg=>{
+    const g=document.createElement('optgroup');
+    g.label=LEAGUE_ALIAS[lg]?lg+' · '+LEAGUE_ALIAS[lg][0]:lg;
+    groups.get(lg).forEach(c=>g.appendChild(teamOption(c)));
+    teamSel.appendChild(g);
+  });
   if(prev&&list.includes(prev))teamSel.value=prev;
 }
 fillTeamOptions();
