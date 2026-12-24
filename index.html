@@ -434,6 +434,89 @@ section.h2title::before{content:"";width:4px;height:17px;border-radius:3px;backg
   .fm-q{flex:1 1 100%}
   .fm-sort{flex:1 1 auto}
 }
+/* ===== 球员主页（模态） ===== */
+.nm[data-pm],.pn[data-pm],.snm[data-pm],.rn[data-pm]{cursor:pointer}
+.nm[data-pm]:hover,.pn[data-pm]:hover,.snm[data-pm]:hover,.rn[data-pm]:hover{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
+.pm-modal{position:fixed;inset:0;z-index:200;display:none}
+.pm-modal.on{display:block}
+.pm-back{position:absolute;inset:0;background:rgba(3,7,12,.68);backdrop-filter:blur(3px)}
+.pm-sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(940px,calc(100vw - 28px));max-height:92vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 26px 80px rgba(0,0,0,.55);padding:0 20px 22px;overscroll-behavior:contain}
+.pm-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;margin:0 -20px 14px;padding:11px 20px;background:var(--card);border-bottom:1px solid var(--line);border-radius:16px 16px 0 0}
+.pm-tag{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:750}
+.pm-x{margin-left:auto;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:12px;color:var(--muted)}
+.pm-x:hover{border-color:var(--pink);color:var(--pink)}
+.pm-hero{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.pm-av{flex-shrink:0}
+.pm-av img,.pm-av .avatar-fb{width:104px;height:104px;border-radius:16px;object-fit:cover;background:var(--bg2);border:1px solid var(--line);font-size:30px}
+.pm-info{flex:1;min-width:220px}
+.pm-name{font-size:21px;font-weight:850;line-height:1.25;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pm-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.pm-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.pm-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;align-items:center}
+.pm-actions .lnk{font-size:11.5px;color:var(--accent2);text-decoration:none}
+.pm-actions .lnk:hover{text-decoration:underline}
+.pm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;margin-top:14px}
+.pms{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.pms .l{font-size:10.5px;color:var(--dim)}
+.pms .v{font-size:15px;font-weight:800;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-sec{margin-top:16px}
+.pm-sec>h3{font-size:13px;margin:0 0 8px;font-weight:800}
+.pm-sec>h3 small{font-weight:400;color:var(--dim);font-size:10.5px;margin-left:5px}
+.pm-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pm-box{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0}
+.pm-box h4{font-size:11px;color:var(--muted);margin:0 0 7px;font-weight:750}
+.pm-radar{display:flex;justify-content:center}
+.pm-attrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.pm-ag{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-width:0}
+.pm-ag h5{font-size:10.5px;color:var(--dim);margin:0 0 4px;font-weight:700;letter-spacing:.4px}
+.pm-ar{display:flex;align-items:center;gap:7px;font-size:11.5px;padding:1.5px 0}
+.pm-ar .an{width:66px;flex-shrink:0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-ar .ab{flex:1;height:5px;background:var(--line);border-radius:3px;overflow:hidden;min-width:30px}
+.pm-ar .ab i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:3px}
+.pm-ar .av2{width:24px;text-align:right;font-weight:750;font-variant-numeric:tabular-nums}
+.pm-pos{display:flex;flex-direction:column;gap:4px}
+.pm-pr{display:flex;align-items:center;gap:7px;font-size:11.5px}
+.pm-pr .pn2{width:82px;flex-shrink:0;color:var(--muted)}
+.pm-pr .pb{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.pm-pr .pb i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+.pm-pr .pv{width:22px;text-align:right;font-weight:750}
+.pm-tags{display:flex;flex-wrap:wrap;gap:5px}
+.pm-reps{display:flex;flex-direction:column;gap:6px}
+.pm-rep{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:12px;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+.pm-rep b{font-weight:750}
+.pm-rep .g{color:var(--muted);font-size:11px}
+.pm-rep a{color:var(--accent2);font-size:11px;text-decoration:none;margin-left:auto}
+.pm-rep a:hover{text-decoration:underline}
+.pm-fps{display:flex;flex-direction:column;gap:6px}
+.pm-fp{display:flex;gap:7px;align-items:center;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:12px}
+.pm-fp a{color:var(--txt);text-decoration:none;font-weight:650;flex:1;min-width:140px}
+.pm-fp a:hover{color:var(--accent2);text-decoration:underline}
+.pm-fp .n{font-size:10.5px;color:var(--dim);white-space:nowrap}
+.pm-sims{display:flex;flex-direction:column;gap:5px}
+.pm-sim{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:5px 9px;font-size:12px}
+.pm-sim img,.pm-sim .avatar-fb{width:26px;height:26px;border-radius:7px;object-fit:cover;flex-shrink:0}
+.pm-sim .avatar-fb{font-size:10px}
+.pm-sim .sn2{font-weight:700;cursor:pointer;white-space:nowrap}
+.pm-sim .sn2:hover{color:var(--accent2)}
+.pm-sim .sm2{color:var(--muted);font-size:11px;flex:1;min-width:0}
+.pm-empty{font-size:11.5px;color:var(--dim)}
+/* 口碑榜 / 论坛里的迷你头像 */
+.rep-person .rp-av{display:inline-flex;flex-shrink:0}
+.rep-person .rp-av img,.rep-person .rp-av .avatar-fb{width:22px;height:22px;border-radius:6px;font-size:9px;object-fit:cover}
+.fm-pchip{display:inline-flex;align-items:center;gap:5px}
+.fm-pchip .fc-av{display:inline-flex;flex-shrink:0}
+.fm-pchip .fc-av img,.fm-pchip .fc-av .avatar-fb{width:18px;height:18px;border-radius:50%;font-size:9px;object-fit:cover}
+@media(max-width:640px){
+  .pm-sheet{width:100vw;height:100vh;max-height:100vh;border-radius:0;border-left:none;border-right:none;padding:0 14px 26px}
+  .pm-top{margin:0 -14px 12px;padding:10px 14px;border-radius:0}
+  .pm-av img,.pm-av .avatar-fb{width:76px;height:76px;border-radius:13px;font-size:24px}
+  .pm-name{font-size:18px}
+  .pm-two{grid-template-columns:minmax(0,1fr)}
+  .pm-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pms .v{font-size:13px}
+  .rep-person .rp-av img,.rep-person .rp-av .avatar-fb{width:20px;height:20px}
+  .pm-sim .sm2{white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -684,7 +767,29 @@ function fmtMoney(v){
   return '€'+v;
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function avatar(p){return p[36]?`<img src="${esc(p[36])}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="avatar-fb" style="display:none">${esc((p[1]||'?')[0])}</span>`:`<span class="avatar-fb">${esc((p[1]||'?')[0])}</span>`;}
+/* 头像：本地缓存（重点球员）→ FUTBIN CDN → FIFA Index → 姓名首字母 */
+const LOCAL_FACES=new Set([20801,71178,71305,71351,71532,71956,72159,72247,72997,73151,73692,73884,73921,74142,74463,74970,74983,76687,76739,77174,78063,79271,79737,80376,80476,158023,165153,167495,177003,177683,181458,183898,185122,186153,186942,188335,188545,188554,189505,189513,192119,192123,192318,192366,192448,192505,192629,192883,192984,192985,193080,193698,193747,194765,197445,197781,198176,199503,199641,199845,200104,200389,200724,201024,202126,202648,202811,203376,203574,204485,204525,204638,204935,204963,205452,206113,207410,207421,207862,207865,208128,208333,208574,208722,208920,209331,209499,209658,209981,209989,210008,210035,210047,210257,210411,210413,210514,210602,210881,210935,211110,212194,212198,212218,212616,212622,212831,213331,213345,213648,215316,215333,215441,215590,215698,215914,216201,216267,216352,216393,216435,216460,216547,216549,217870,218667,219683,219693,220502,220697,220793,220901,221697,221955,222077,222492,222665,222737,223334,223848,223853,223959,224232,224293,224309,224371,224987,225116,225193,225201,225375,226110,226161,226226,226268,226271,226380,226851,227127,227236,227647,227678,227796,228093,228702,228813,229188,229237,229261,229348,229391,229476,229558,229582,230142,230621,230690,230869,230872,230899,231281,231410,231416,231443,231478,231521,231747,231866,231936,232293,232488,232580,232639,232656,232756,233096,233419,233486,233556,233731,234060,234236,234378,234396,234577,234824,235073,235212,235243,235410,235790,235794,236015,236461,236496,236532,236610,236703,236772,236987,237086,237238,237383,237678,237679,237681,237692,238074,238095,238216,238794,239053,239085,239231,239580,239807,239818,239837,240091,240130,240243,240638,240679,240950,241084,241096,241159,241461,241486,241637,241651,241721,241850,241852,242458,242516,242964,243014,243241,243245,243576,243580,243630,243715,243812,243854,244257,244260,244263,244669,244675,244778,245367,245371,246104,246147,246191,246420,246430,246669,246863,247090,247103,247172,247246,247257,247394,247635,247819,247827,247851,248148,248243,248550,250753,250959,251470,251479,251517,251570,251752,251805,251809,251852,251854,252145,252154,252371,252552,253004,253149,253163,253396,254262,254803,255253,255565,255566,256079,256196,256197,256341,256420,256516,256630,256632,256675,256790,256853,256948,257179,257186,257279,257289,257534,257784,258536,258648,258775,258885,259240,259377,259516,259532,259565,259913,260162,260178,260247,260592,260908,260984,261032,261050,261339,261444,262105,262118,262138,262265,262621,262863,263193,263578,263765,264238,264240,264309,264388,264453,264652,264862,265188,265526,266096,266127,266436,266789,266866,267573,268421,268737,268772,268889,268896,269728,269859,270077,270086,270208,270409,270531,270673,270821,271032,271114,271266,271421,271807,272427,272449,272500,272505,272600,272834,272926,272958,272978,273018,273604,273875,274246,275192,275298,275324,275411,276528,276602,277179,277581,277594,277643,277689,277846,277909,277954,278016,278046,278340,278349,278399,278567,278578,278773,278780,278901,279015,279044,279115,279173,279202,279604,279841]);
+function avChain(p,big){
+  const id=p.id,out=[];
+  if(LOCAL_FACES.has(id)) out.push('data/avatars/'+id+'.png');
+  if(big) out.push('https://fifaindex.com/img/fc26/players/'+id+'/128.png','https://cdn.futbin.com/content/fifa26/img/players/'+id+'.png');
+  else out.push('https://cdn.futbin.com/content/fifa26/img/players/'+id+'.png','https://fifaindex.com/img/fc26/players/'+id+'/64.png');
+  return out;
+}
+function avatar(p,big){
+  if(!p) return '<span class="avatar-fb">?</span>';
+  const ch=avChain(p,big);
+  return `<img class="av" src="${ch[0]}" alt="" loading="lazy" data-av="${p.id}" data-big="${big?1:0}" data-i="0" onerror="avFail(this)"><span class="avatar-fb" style="display:none">${esc((p.name||'?')[0])}</span>`;
+}
+window.avFail=function(img){
+  const id=+img.dataset.av,p=byId[id],big=img.dataset.big==='1';
+  const ch=p?avChain(p,big):[];
+  const i=(+img.dataset.i||0)+1;
+  img.dataset.i=i;
+  if(i<ch.length){img.src=ch[i];return;}
+  img.onerror=null;img.style.display='none';
+  if(img.nextElementSibling) img.nextElementSibling.style.display='grid';
+};
 
 const PLAYERS = ROWS.map(r=>({
   id:r[0], name:r[1], club:r[2]>=0?S[r[2]]:'', league:r[3]>=0?S[r[3]]:'', nat:r[4]>=0?S[r[4]]:'', pos:r[5]>=0?S[r[5]]:'',
@@ -866,7 +971,7 @@ function mcardHtml(p){
   const roleHtml=p.topRoles.length?`<span class="role-chip pp" title="${esc(p.roleText)}">${esc(roleCN(p.topRoles[0].name))}</span>`:'';
   return `<div class="mcard ${sel?'sel':''}">
     <div class="mh">${avatar(p)}<div class="mi">
-      <div class="nm">${esc(p.name)}${repBadge(p)}</div>
+      <div class="nm" data-pm="${p.id}">${esc(p.name)}${repBadge(p)}</div>
       <div class="meta">${esc(p.club||'自由球员')} · ${esc(p.league||'—')} · ${esc(p.nat)} · ${p.age}岁</div>
       <div class="mpos"><span class="pos-tag">${esc(p.clubPos||p.pos.split(',')[0])}</span>${roleHtml}</div>
     </div>
@@ -901,7 +1006,7 @@ function renderList(){
   if(ml) ml.innerHTML=slice.map(mcardHtml).join('');
   body.innerHTML=slice.map(p=>`
     <tr class="${basket.includes(p.id)?'sel':''}">
-      <td><div class="player-cell">${avatar(p)}<div><div class="nm">${esc(p.name)}${repBadge(p)}</div><div class="meta">${esc(p.club||'自由球员')} · ${esc(p.league||'—')} · ${esc(p.nat)}</div></div></div></td>
+      <td><div class="player-cell">${avatar(p)}<div><div class="nm" data-pm="${p.id}">${esc(p.name)}${repBadge(p)}</div><div class="meta">${esc(p.club||'自由球员')} · ${esc(p.league||'—')} · ${esc(p.nat)}</div></div></div></td>
       <td><span class="pos-tag">${esc(p.clubPos||p.pos.split(',')[0])}</span><span style="font-size:10px;color:var(--dim)">${esc(p.pos)}</span>${p.topRoles.length?`<div style="margin-top:2px"><span class="role-chip pp" title="${esc(p.roleText)}">${esc(roleCN(p.topRoles[0].name))}</span></div>`:''}</td>
       <td class="num"><span class="ovr">${p.ovr}</span>${deltaTag(p.ovr,p.latestOvr)}</td>
       <td class="num"><span class="pot">${p.pot}</span>${deltaTag(p.pot,p.latestPot)}</td>
@@ -973,7 +1078,7 @@ function renderCompare(){
     const rolesHtml=p.roles.length?`<div class="role-line">${p.roles.map(r=>`<span class="role-chip ${r.lvl===2?'pp':r.lvl===1?'p':''}" title="${esc(r.name)}">${esc(roleCN(r.name))}</span>`).join('')}</div>`:'';
     const metaExtra=(p.accel||p.spec.length)?`<div class="kv" style="margin-top:6px">${p.accel?`<div><span>加速类型</span><b>${esc(p.accel)}</b></div>`:''}${p.spec.length?`<div style="grid-column:1/-1"><span>专长</span><b style="font-size:11px;font-weight:600">${esc(p.spec.map(x=>TAG_CN[x]||x).join(' · '))}</b></div>`:''}</div>`:'';
     return `<div class="pcard" style="--c1:${c};--c2:transparent">
-      <div class="top">${avatar(p)}<div><div class="nm">${esc(p.name)}</div><div class="cl">${esc(p.club||'自由球员')} · ${esc(p.league)}</div><div class="cl">${esc(p.nat)} · ${p.age}岁 · ${esc(p.foot)}脚</div>${repBadge(p)}</div></div>
+      <div class="top">${avatar(p)}<div><div class="nm" data-pm="${p.id}">${esc(p.name)}</div><div class="cl">${esc(p.club||'自由球员')} · ${esc(p.league)}</div><div class="cl">${esc(p.nat)} · ${p.age}岁 · ${esc(p.foot)}脚</div>${repBadge(p)}</div></div>
       <div class="big"><span class="o">${p.ovr}</span><span class="p">/ ${p.pot}</span><span class="g">成长 +${p.grow}</span>${deltaTag(p.ovr,p.latestOvr)}</div>
       <div class="kv">
         <div><span>身价</span><b>${fmtMoney(p.value)}</b></div><div><span>周薪</span><b>${fmtMoney(p.wage)}</b></div>
@@ -1042,7 +1147,7 @@ function renderCompare(){
   const simBox=simGroups.length?`<div class="cbox" style="margin-bottom:14px"><h3>相似替代人选 <small>按 34 项属性结构与位置适配全自动计算全库最相似球员 · 点「+」加入对比篮货比三家</small></h3>
     <div class="sim-grid">${simGroups.map(({p,sims})=>`<div class="sim-card">
       <div class="sh"><span class="nm">${esc(p.name)}</span><span class="ovr">${p.ovr}/${p.pot}</span></div>
-      ${sims.map(s=>`<div class="sim-row"><span class="snm">${esc(s.name)}</span><span class="smeta">${s.ovr}/${s.pot} · ${fmtMoney(s.value)} · ${s.age}岁</span><button class="sadd ${basket.includes(s.id)?'on':''}" data-add="${s.id}" title="加入对比篮">${basket.includes(s.id)?'✓':'+'}</button></div>`).join('')}
+      ${sims.map(s=>`<div class="sim-row"><span class="snm" data-pm="${s.id}">${esc(s.name)}</span><span class="smeta">${s.ovr}/${s.pot} · ${fmtMoney(s.value)} · ${s.age}岁</span><button class="sadd ${basket.includes(s.id)?'on':''}" data-add="${s.id}" title="加入对比篮">${basket.includes(s.id)?'✓':'+'}</button></div>`).join('')}
     </div>`).join('')}</div></div>`:'';
 
   el.innerHTML=verdict+cards+`<div class="cmp-grid">${radar}${econ}</div>`+attrBox+posBox+updBox+simBox;
@@ -1072,9 +1177,10 @@ function renderRep(){
         const meta=p?`${p.ovr}/${p.pot} · ${esc(p.club||'自由球员')}`:esc(club||'库外/女足');
         const add=p?`<button class="padd ${basket.includes(p.id)?'on':''}" data-add="${p.id}">${basket.includes(p.id)?'✓':'+'}</button>`:'';
         const cls=p?'rep-person':'rep-person no-db';
-        const tip=p?`title="开档 ${p.ovr}/${p.pot} · 身价 ${fmtMoney(p.value)} · 点击姓名在名单中定位"`:`title="${esc(club||'未收录于开档男足库')}"`;
-        const nmHtml=p?`<span class="pn" data-locate="${p.id}" ${tip}>${nm}</span>`:`<span class="pn" ${tip}>${nm}</span>`;
-        return `<span class="${cls}">${nmHtml}<span class="pm">${meta}</span>${add}</span>`;
+        const tip=p?`title="开档 ${p.ovr}/${p.pot} · 身价 ${fmtMoney(p.value)} · 点击进入球员主页"`:`title="${esc(club||'未收录于开档男足库')}"`;
+        const av=p?`<span class="rp-av">${avatar(p)}</span>`:'';
+        const nmHtml=p?`<span class="pn" data-pm="${p.id}" ${tip}>${nm}</span>`:`<span class="pn" ${tip}>${nm}</span>`;
+        return `<span class="${cls}">${av}${nmHtml}<span class="pm">${meta}</span>${add}</span>`;
       }).join('');
       return `<div class="rep-grp"><h4>${esc(s.groups[gi])}</h4><div class="rep-names">${people}</div></div>`;
     }).join('');
@@ -1097,6 +1203,149 @@ function locatePlayer(id){
   if(typeof openSide==='function') openSide(false);
   switchTab('list');
 }
+/* ---------- 球员主页（模态详情页） ---------- */
+let pmCur=null, pmPrevOverflow='';
+const pmEl=document.createElement('div');
+pmEl.className='pm-modal'; pmEl.id='playerModal'; pmEl.setAttribute('aria-hidden','true');
+document.body.appendChild(pmEl);
+function pmPosHtml(p){
+  const core=['st','cf','lw','rw','cam','cm','cdm','lm','rm','lb','cb','rb','lwb','rwb','gk'];
+  const arr=core.map(k=>({k,v:p.posR[POSKEYS.indexOf(k)]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,9);
+  return arr.map(x=>`<div class="pm-pr"><span class="pn2">${x.k.toUpperCase()} ${POS_CN[x.k]||''}</span><span class="pb"><i style="width:${Math.max(0,Math.min(100,x.v))}%"></i></span><span class="pv">${x.v}</span></div>`).join('')||'<div class="pm-empty">暂无位置数据</div>';
+}
+function pmAttrHtml(p){
+  const isGK=/GK/i.test(p.pos);
+  return ATTR_GROUPS.map(([g,keys])=>{
+    if(g==='门将'&&!isGK) return '';
+    const rows=keys.filter(k=>ATTR_IDX[k]!==undefined).map(k=>{
+      const v=p.attrs[ATTR_IDX[k]]||0;
+      return `<div class="pm-ar"><span class="an">${ATTR_CN[k]||k}</span><span class="ab"><i style="width:${v}%"></i></span><span class="av2">${v||'—'}</span></div>`;
+    }).join('');
+    return `<div class="pm-ag"><h5>${g}</h5>${rows}</div>`;
+  }).join('');
+}
+function pmRepHtml(p){
+  if(!p.repTags||!p.repTags.length) return '';
+  const items=p.repTags.map(t=>{
+    const s=REP_SRC[t[0]]; if(!s) return '';
+    return `<div class="pm-rep"><b>${esc(s.name)}</b><span class="g">${esc((s.groups&&s.groups[t[1]])||'')} · ${s.cat==='ut'?'UT Meta':'经理模式'}</span><a href="${esc(s.url)}" target="_blank" rel="noopener">查看原文 ↗</a></div>`;
+  }).join('');
+  return `<div class="pm-sec"><h3>社区 / 媒体口碑 <small>共 ${p.repCnt} 份榜单收录</small></h3><div class="pm-reps">${items}</div></div>`;
+}
+function pmForumHtml(p){
+  const m=FMEN.find(x=>x.pid===p.id);
+  const srcMap={xiaoheihe:'x',xhh:'x',tieba:'t',reddit:'r'};
+  const map={}; FPOSTS.forEach(q=>{map[q.s+':'+q.id]=q;});
+  const items=((m&&m.q)||[]).map(q=>{
+    const k=(srcMap[q.src]||q.src)+':'+q.pid; const post=map[k];
+    const url=post?post.u:(q.src==='reddit'?'https://www.reddit.com/comments/'+q.pid:'');
+    const s=post?post.s:(srcMap[q.src]||'x');
+    const name=s==='r'?'Reddit':s==='t'?'贴吧':'小黑盒';
+    const title=q.title||(post&&post.ti)||'相关帖子';
+    const sub=[post?fmDate(post.tm):'', q.text?q.text.slice(0,44)+'…':''].filter(Boolean).join(' · ');
+    return `<div class="pm-fp"><span class="fm-src ${s}">${name}</span>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)}</a>`:`<span>${esc(title)}</span>`}${sub?`<span class="n">${esc(sub)}</span>`:''}</div>`;
+  }).join('');
+  if(!items) return '';
+  return `<div class="pm-sec"><h3>社区论坛讨论 <small>被提及 ${(m&&m.t)||0} 次 · ${(m&&m.nposts)||0} 个帖子</small></h3><div class="pm-fps">${items}</div></div>`;
+}
+function pmSimsHtml(p){
+  const sims=similarPlayers(p,6);
+  if(!sims.length) return '';
+  return sims.map(s=>`<div class="pm-sim">${avatar(s)}<span class="sn2" data-pm="${s.id}">${esc(s.name)}</span><span class="sm2">${s.ovr}/${s.pot} · ${esc(s.club||'自由球员')} · ${s.age}岁 · ${fmtMoney(s.value)}</span><button class="add-btn ${basket.includes(s.id)?'on':''}" data-add="${s.id}">${basket.includes(s.id)?'✓':'+'}</button></div>`).join('');
+}
+function pmBtnText(on){return on?'✓ 已在对比篮':'+ 加入对比篮';}
+function renderPlayer(id){
+  const p=byId[id]; if(!p) return;
+  const inB=basket.includes(p.id);
+  const roleHtml=p.roles.length?p.roles.map(r=>`<span class="role-chip ${r.lvl===2?'pp':r.lvl===1?'p':''}" title="${esc(r.name)}">${esc(roleCN(r.name))}</span>`).join(''):'';
+  const psHtml=[...(p.psp||[]).map(x=>`<span class="ptag plus">${esc(PS_CN[x]||x)} +</span>`),...(p.ps||[]).map(x=>`<span class="ptag">${esc(PS_CN[x]||x)}</span>`)].join('');
+  const traitHtml=(p.traits||[]).map(x=>`<span class="ptag trait">${esc(TAG_CN[x]||x)}</span>`).join('');
+  const updHtml=p.updates&&p.updates.length?p.updates.slice(0,4).map(([date,items])=>`<div class="upd-date">${esc(date)}</div>`+items.map(it=>{
+    if(it[0]==='新增'||it[0]==='移除') return `<div class="upd-item"><span class="${it[0]==='新增'?'tagadd':'tagrm'}">${it[0]}</span><span>${esc(ROLE_CN[it[1]]||it[1])}</span></div>`;
+    const d=it[2]-it[1]; return `<div class="upd-item"><span>${esc(it[0])}</span><span class="ov">${it[1]}</span><span class="${d>0?'u':d<0?'d':''}">${d>0?'↑'+d:d<0?'↓'+(-d):'→'}</span><span class="nv">${it[2]}</span></div>`;
+  }).join('')).join(''):'';
+  const extra=(p.accel||(p.spec&&p.spec.length))?`<div class="pm-sec"><h3>加速类型 & 专长</h3><div class="pm-tags">${p.accel?`<span class="ptag">加速 · ${esc(p.accel)}</span>`:''}${(p.spec||[]).map(x=>`<span class="ptag trait">${esc(TAG_CN[x]||x)}</span>`).join('')}</div></div>`:'';
+  const simsHtml=pmSimsHtml(p);
+  const html=`
+    <div class="pm-top"><span class="pm-tag">球员主页</span><button class="pm-x" type="button" data-pmclose>✕ 关闭</button></div>
+    <div class="pm-hero">
+      <div class="pm-av">${avatar(p,true)}</div>
+      <div class="pm-info">
+        <div class="pm-name">${esc(p.name)} ${repBadge(p)}</div>
+        <div class="pm-sub">${esc(p.club||'自由球员')} · ${esc(p.league||'—')} · ${esc(p.nat||'—')} · ${p.age}岁 · ${esc(p.foot||'—')}脚${p.height?` · ${p.height}cm`:''}${p.jersey?` · ${p.jersey}号`:''}</div>
+        <div class="pm-chips"><span class="pos-tag">${esc(p.clubPos||p.pos.split(',')[0])}</span>${p.pos?`<span class="pos-tag" style="color:var(--muted)">${esc(p.pos)}</span>`:''}${roleHtml}</div>
+        <div class="pm-actions">
+          <button class="btn ${inB?'ghost':''}" data-add="${p.id}" data-pm-add>${pmBtnText(inB)}</button>
+          <button class="btn ghost" data-pm-locate>在名单中定位</button>
+          ${p.url?`<a class="lnk" href="${esc(p.url)}" target="_blank" rel="noopener">FIFA Index 资料 ↗</a>`:''}
+        </div>
+      </div>
+    </div>
+    <div class="pm-stats">
+      <div class="pms"><div class="l">开档 OVR</div><div class="v" style="color:var(--high)">${p.ovr}${deltaTag(p.ovr,p.latestOvr)}</div></div>
+      <div class="pms"><div class="l">潜力 POT</div><div class="v" style="color:var(--accent2)">${p.pot}${deltaTag(p.pot,p.latestPot)}</div></div>
+      <div class="pms"><div class="l">成长空间</div><div class="v" style="color:var(--gold)">${p.grow>0?'+'+p.grow:p.grow}</div></div>
+      <div class="pms"><div class="l">身价</div><div class="v">${fmtMoney(p.value)}</div></div>
+      <div class="pms"><div class="l">周薪</div><div class="v">${fmtMoney(p.wage)}</div></div>
+      <div class="pms"><div class="l">解约金</div><div class="v">${fmtMoney(p.rc)}</div></div>
+      <div class="pms"><div class="l">合同至</div><div class="v">${p.contract||'—'}</div></div>
+      <div class="pms"><div class="l">最佳位置</div><div class="v">${p.bestPos.toUpperCase()} ${p.bestScore}</div></div>
+      <div class="pms"><div class="l">签人指数</div><div class="v">${p.scout}</div></div>
+      <div class="pms"><div class="l">3年后预计</div><div class="v">${p.proj3}</div></div>
+      <div class="pms"><div class="l">花式 / 逆足</div><div class="v">${p.sm}★ / ${p.wf}★</div></div>
+      <div class="pms"><div class="l">身高 / 体重</div><div class="v">${p.height||'—'} / ${p.weight||'—'}</div></div>
+    </div>
+    <div class="pm-sec"><div class="pm-two">
+      <div class="pm-box"><h4>六维能力雷达（开档）</h4><div class="pm-radar">${radarSVG([p])}</div></div>
+      <div class="pm-box"><h4>位置适配评分</h4><div class="pm-pos">${pmPosHtml(p)}</div></div>
+    </div></div>
+    <div class="pm-sec"><h3>34 项详细属性</h3><div class="pm-attrs">${pmAttrHtml(p)}</div></div>
+    ${psHtml||traitHtml?`<div class="pm-sec"><h3>比赛风格 PlayStyles <small>带「+」为核心 PlayStyle+</small></h3><div class="pm-tags">${psHtml}${traitHtml}</div></div>`:''}
+    ${extra}
+    ${updHtml?`<div class="pm-sec"><h3>开档后评分 & 角色变动 <small>FIFA Index 更新记录</small></h3><div class="pm-box">${updHtml}</div></div>`:''}
+    ${pmRepHtml(p)}
+    ${pmForumHtml(p)}
+    ${simsHtml?`<div class="pm-sec"><h3>相似球员 <small>按 34 项属性与位置适配自动计算 · 点击名字可切换主页</small></h3><div class="pm-sims">${simsHtml}</div></div>`:''}
+    <div style="margin-top:16px;font-size:10.5px;color:var(--dim);line-height:1.6">数据口径：FC26 开档快照（SoFIFA 2025-09-19）+ EA 官方比赛风格 + FIFA Index 角色/更新记录 + 社区口碑榜 + 小黑盒 / 贴吧 / Reddit 论坛原帖。头像来自 FUTBIN / FIFA Index 公开球员图，缺图时显示姓名首字母。</div>`;
+  pmEl.innerHTML=`<div class="pm-back" data-pmclose></div><div class="pm-sheet" role="dialog" aria-modal="true" aria-label="${esc(p.name)} 球员主页">${html}</div>`;
+  const sheet=pmEl.querySelector('.pm-sheet'); if(sheet) sheet.scrollTop=0;
+}
+function openPlayer(id){
+  const p=byId[id]; if(!p) return;
+  pmCur=id; renderPlayer(id);
+  if(!pmEl.classList.contains('on')){ pmPrevOverflow=document.body.style.overflow; document.body.style.overflow='hidden'; }
+  pmEl.classList.add('on'); pmEl.setAttribute('aria-hidden','false');
+  try{ history.replaceState(null,'','#p'+id); }catch(e){}
+}
+function closePlayer(){
+  if(!pmEl.classList.contains('on')) return;
+  pmEl.classList.remove('on'); pmEl.setAttribute('aria-hidden','true'); pmCur=null;
+  document.body.style.overflow=pmPrevOverflow||'';
+  try{ if(/^#p\d+$/.test(location.hash)) history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+}
+pmEl.addEventListener('click',e=>{
+  e.stopPropagation();
+  const add=e.target.closest('[data-add]');
+  if(add){
+    const id=+add.dataset.add; toggleAdd(id);
+    pmEl.querySelectorAll('[data-add]').forEach(b=>{
+      const sel=basket.includes(+b.dataset.add);
+      b.classList.toggle('on',sel);
+      if(b.hasAttribute('data-pm-add')){ b.classList.toggle('ghost',sel); b.textContent=pmBtnText(sel); }
+      else { b.textContent=sel?'✓':'+'; }
+    });
+    return;
+  }
+  if(e.target.closest('[data-pmclose]')){ closePlayer(); return; }
+  if(e.target.closest('[data-pm-locate]')){ const id=pmCur; closePlayer(); if(id) locatePlayer(id); return; }
+  const pm=e.target.closest('[data-pm]'); if(pm){ openPlayer(+pm.dataset.pm); return; }
+});
+document.addEventListener('click',e=>{
+  if(pmEl.contains(e.target)) return;
+  const pm=e.target.closest('[data-pm]');
+  if(pm){ e.preventDefault(); openPlayer(+pm.dataset.pm); }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&pmEl.classList.contains('on')) closePlayer(); });
 
 /* ---------- 论坛原帖（小黑盒 / 百度贴吧） ---------- */
 let fmSrc='', fmRel=true, fmQ='', fmSort='hot', fmOpen={}, fmCmt={};
@@ -1106,7 +1355,7 @@ function fmCard(p){
   const key=p.s+':'+p.id, open=!!fmOpen[key], cmOpen=!!fmCmt[key];
   const chars=[...p.tx]; const long=chars.length>260;
   const tx=(open||!long)?p.tx:chars.slice(0,260).join('')+'…';
-  const pl=(p.pl||[]).map(x=>{const q=byId[x.pid]; return q?`<span class="fm-pchip" data-locate="${x.pid}" title="库内开档 ${q.ovr}/${q.pot} · ${esc(q.club||'自由球员')}">${esc(q.name)}<i>×${x.c}</i></span>`:'';}).join('');
+  const pl=(p.pl||[]).map(x=>{const q=byId[x.pid]; return q?`<span class="fm-pchip" data-pm="${x.pid}" title="库内开档 ${q.ovr}/${q.pot} · ${esc(q.club||'自由球员')} · 点击进入球员主页"><span class="fc-av">${avatar(q)}</span>${esc(q.name)}<i>×${x.c}</i></span>`:'';}).join('');
   const cmts=p.cm||[];
   const shown=cmOpen?cmts:cmts.slice(0,3);
   const cmHtml=shown.map(c=>`<div class="fm-cmt"><b title="${esc(c.a||'匿名')}">${esc(c.a||'匿名')}</b><span>${esc(c.t)}</span>${c.u?`<i>▲${c.u}</i>`:''}</div>`).join('');
@@ -1148,7 +1397,7 @@ function renderForum(){
     <select id="fmSort" class="fm-sort"><option value="hot"${fmSort==='hot'?' selected':''}>按热度</option><option value="reply"${fmSort==='reply'?' selected':''}>按回复数</option><option value="new"${fmSort==='new'?' selected':''}>按发帖时间</option></select>
   </div>`;
   if(FMEN.length){
-    html+=`<div class="fm-ment"><div class="fm-ment-hd">帖子/评论中按英文名识别出的热门球员 <small>（共 ${FMEN.length} 人；点击定位到名单）</small></div><div class="fm-mchips">`+FMEN.slice(0,30).map(m=>{const q=byId[m.pid]; return q?`<span class="fm-pchip big" data-locate="${m.pid}" title="开档 ${q.ovr}/${q.pot} · ${esc(q.club||'自由球员')} · 身价 ${fmtMoney(q.value)}">${esc(q.name)}<i>${m.t}次 · ${q.ovr}/${q.pot}</i></span>`:'';}).join('')+`</div></div>`;
+    html+=`<div class="fm-ment"><div class="fm-ment-hd">帖子/评论中按英文名识别出的热门球员 <small>（共 ${FMEN.length} 人；点击进入球员主页）</small></div><div class="fm-mchips">`+FMEN.slice(0,30).map(m=>{const q=byId[m.pid]; return q?`<span class="fm-pchip big" data-pm="${m.pid}" title="开档 ${q.ovr}/${q.pot} · ${esc(q.club||'自由球员')} · 身价 ${fmtMoney(q.value)} · 点击进入球员主页"><span class="fc-av">${avatar(q)}</span>${esc(q.name)}<i>${m.t}次 · ${q.ovr}/${q.pot}</i></span>`:'';}).join('')+`</div></div>`;
   }
   html+=`<div class="fm-list">${list.map(fmCard).join('')||'<div class="fm-empty">没有符合条件的帖子，试试关掉「只看推荐/妖人相关」或清空搜索词</div>'}</div>`;
   el.innerHTML=html;
@@ -1461,7 +1710,7 @@ function renderSquad(){
       <span class="desc">现主力 ${esc(cur)} · 适配 ${slot.fit} · 目标 ${target} ${slot.gap>0?'· 缺口 '+slot.gap.toFixed(0):''}</span></div>
       ${list.length?list.map((x,i)=>`<div class="rec-item">
         <span class="rk">#${i+1}</span>${avatar(x.p)}
-        <div class="ri"><div class="rn">${esc(x.p.name)} <span style="font-weight:400;color:var(--muted);font-size:10.5px">${esc(x.p.club)}</span></div>
+        <div class="ri"><div class="rn" data-pm="${x.p.id}">${esc(x.p.name)} <span style="font-weight:400;color:var(--muted);font-size:10.5px">${esc(x.p.club)}</span></div>
         <div class="rm">${x.p.age}岁 · OVR ${x.p.ovr}/POT ${x.p.pot} · ${x.p.bestPos.toUpperCase()} ${x.p.bestScore} · 合同${x.p.contract||'—'}</div></div>
         <span class="up">+${x.fit-slot.fit}</span>
         <span class="cost">${fmtMoney(x.p.value)}<br><span style="font-size:10px;color:var(--muted)">${fmtMoney(x.p.wage)}/周</span></span>
@@ -1524,6 +1773,7 @@ if(location.hash==='#demo') document.getElementById('demoBtn').click();
 if(location.hash==='#squad') switchTab('squad');
 if(location.hash==='#rep') switchTab('rep');
 if(location.hash==='#forum') switchTab('forum');
+if(/^#p\d+$/.test(location.hash)) openPlayer(+location.hash.slice(2));
 })();
 </script>
 </body>
