@@ -47,10 +47,12 @@
 - 汇总 10 份公开社区榜单/推荐名单，映射到库内 **153 名球员**，标注上榜次数与来源。
 - 可按榜单类别、来源筛选，与库内数值、身价直接交叉对照，快速识别「社区公认好用但数值不显眼」的球员。
 
-### 6. 论坛原帖（小黑盒 · 百度贴吧 · Reddit）
+### 6. 论坛原帖与 B站视频（小黑盒 · 百度贴吧 · Reddit · B站）
 
-- 抓取三个来源的真实玩家讨论：**80 个精选帖 / 2,357 条评论**（小黑盒 31 帖、百度贴吧 17 帖、Reddit r/FifaCareers 与 r/EASportsFC 32 帖），其中选人/妖人/开档相关 68 帖。
-- 支持按来源、相关性筛选，按热度或回复数排序，关键词搜索帖子与评论，展开全文与整串评论。
+- 抓取四个来源的真实玩家讨论与视频：**142 个精选帖/视频 / 2,528 条评论**（小黑盒 31 帖、百度贴吧 17 帖、Reddit r/FifaCareers 与 r/EASportsFC 32 帖、B站 62 个 FC26 经理模式视频），其中选人/妖人/开档相关 111 帖。
+- **B站**：用 22 组关键词（FC26 经理模式 / 妖人 / 小妖 / 开档 / 自由球员 / 青训 / 英乙…）走公开搜索接口检索，过滤掉 UT/FUT、球员生涯、MOD 存档等无关内容后保留 62 个视频；每个视频再补抓简介、标签、播放/点赞/评论数与点赞最高的 3 条热评（匿名接口单视频最多返回 3 条）。卡片带封面、时长与 UP 主，点击标题/封面跳转 B站观看。
+- 小红书暂未接入：网页搜索与笔记详情接口对未登录请求返回「无登录信息」或空壳页，无法稳定抓取，因此本页不包含小红书内容。
+- 支持按来源（小黑盒 / 百度贴吧 / Reddit / B站视频）、相关性筛选，按热度或回复数排序，关键词搜索帖子、简介、标签与评论，展开全文与整串评论。
 - 自动识别帖子与评论中提到的球员，并汇总「讨论中被点名最多的球员」；点球员名直接进入其球员主页。
 - 汇总文档见 [docs/community_forum_digest.md](docs/community_forum_digest.md)，包含各来源热帖表、评论区点名球员、开档技巧与 Reddit 口碑对照。
 
@@ -89,14 +91,16 @@
 | PlayStyles | EA FC26 徽章全量数据 | 覆盖库内球员 |
 | 球员角色（Roles） | 社区整理，仅覆盖部分球员，页面已标注 | 26 种角色 / 123 人 |
 | 社区口碑榜 | 10 份公开推荐榜单/名单手工映射 | 153 人 |
-| 论坛原帖 | 小黑盒、百度贴吧、Reddit（经 Redlib 前端）公开帖与评论 | 80 帖 / 2,357 条评论 |
+| 论坛原帖 / B站视频 | 小黑盒、百度贴吧、Reddit（经 Redlib 前端）公开帖与评论；B站公开搜索 + 视频详情 + 匿名热评（仅标题、简介、标签、封面、评论，不含视频文件） | 142 帖/视频 / 2,528 条评论（B站 62 视频） |
 
 几点说明：
 
 - 开档数据为 2025-09-19 快照，EA 后续更新或赛季推进后部分数值会变化，这是开档工具的正常口径。
 - 身价、周薪均为开档默认值，单位见页面标注；不同存档会因联赛、球队、谈判浮动。
 - 女足球员不在当前男足开档库内，帖子里提到的女足球员不会命中资料卡。
-- 论坛内容为玩家个人观点，仅供参考；「被点名最多」不等于强度定论。
+- 论坛与 B站 内容为玩家个人观点，仅供参考；「被点名最多」不等于强度定论。
+- B站 只保存标题、简介、标签与匿名可见的前 3 条热评，视频画面与口播里提到的球员名不会被识别；封面图直接引用 B站 CDN。
+- 小红书未收录（匿名访问需登录且存在风控）；若有想补充的小红书笔记，可手动整理成同样结构再并入语料。
 
 ---
 
@@ -121,8 +125,8 @@ fc26-scout/
 ├─ data/
 │  ├─ fc26_data.js                 # 18,405 人开档库 + PlayStyles + Roles + 口碑榜（file:// 离线时直接加载）
 │  ├─ fc26_data.gz                 # 同上内容的纯 JSON gzip 压缩包（9.0MB → 2.4MB，网页线上加载用）
-│  ├─ community_forum_posts.js     # 三源论坛精选帖与评论、球员提及索引
-│  ├─ community_forum_posts.gz     # 同上内容的纯 JSON gzip 压缩包（0.31MB → 0.15MB）
+│  ├─ community_forum_posts.js     # 四源（小黑盒 / 贴吧 / Reddit / B站）精选帖与视频、评论、球员提及索引
+│  ├─ community_forum_posts.gz     # 同上内容的纯 JSON gzip 压缩包（0.42MB → 0.18MB）
 │  └─ avatars/                     # 443 名重点球员的本地头像缓存（PNG）
 ├─ docs/
 │  ├─ preview_home.png
@@ -143,9 +147,9 @@ fc26-scout/
 抓取与构建脚本不包含在本仓库（依赖本机 Chrome 会话与反爬处理），如需更新：
 
 - 开档库更新：等待新的 SoFIFA 快照后重新导出 `data/fc26_data.js`（字段结构保持不变即可直接替换）。
-- 论坛原帖更新：重新抓取小黑盒、百度贴吧、Reddit 后按现有结构生成 `data/community_forum_posts.js`。
+- 论坛原帖 / B站更新：重新抓取小黑盒、百度贴吧、Reddit 与 B站（`data/scrape_bilibili.mjs` 抓搜索 + 详情 + 热评）后，运行 `data/build_forum_corpus.mjs` 生成 `data/community_forum_posts.js` 与 `.gz`。
 
-替换 `data/` 下对应文件后，需要把新的 JSON 内容重新压成 `.gz`，并把 `index.html` 里加载器脚本中的版本号 `V='2026-12-24b'` 改一下（让浏览器丢弃旧缓存），再刷新页面即可。生成命令示例：
+替换 `data/` 下对应文件后，需要把新的 JSON 内容重新压成 `.gz`，并把 `index.html` 里加载器脚本中的版本号 `V='2026-12-24c'` 改一下（让浏览器丢弃旧缓存），再刷新页面即可。生成命令示例：
 
 ```bash
 node -e "const fs=require('fs'),z=require('zlib');const f=(src,p,out)=>{let t=fs.readFileSync(src,'utf8').trim().slice(p.length).replace(/;$/,'');JSON.parse(t);fs.writeFileSync(out,z.gzipSync(Buffer.from(t),{level:9}))};f('data/fc26_data.js','window.FC26_DATA=','data/fc26_data.gz');f('data/community_forum_posts.js','window.FC26_FORUM=','data/community_forum_posts.gz')"
@@ -157,7 +161,7 @@ node -e "const fs=require('fs'),z=require('zlib');const f=(src,p,out)=>{let t=fs
 
 - 球员角色仅 123 人有数据，其余显示「未收录」。
 - 部分论坛提到的球员因译名、转生或已退役/换届无法命中库内的名字（如 Gonzalo Plata、Gilberto Moya 等）会以未匹配状态显示。
-- 帖子图片内容无法文本化，只保留文字与评论。
+- 帖子图片内容无法文本化，只保留文字与评论；B站视频未转写，仅收录简介、标签与热评。
 - 本工具不接入游戏进程，不会修改存档，也不提供任何联机功能。
 - 对比篮与转会名单保存在当前浏览器的 `localStorage`，不会跨设备同步；清除站点数据 / 浏览器缓存后会丢失。
 
@@ -165,8 +169,8 @@ node -e "const fs=require('fs'),z=require('zlib');const f=(src,p,out)=>{let t=fs
 
 ## 免责声明
 
-本项目为第三方爱好者工具，与 Electronic Arts、EA SPORTS、SoFIFA、小黑盒、百度贴吧、Reddit 均无关联。所有球员名称、俱乐部名称与相关商标归各自权利人所有。数据与社区内容仅用于学习交流和个人游戏参考，请勿用于商业用途。
+本项目为第三方爱好者工具，与 Electronic Arts、EA SPORTS、SoFIFA、小黑盒、百度贴吧、Reddit、哔哩哔哩（B站）均无关联。所有球员名称、俱乐部名称与相关商标归各自权利人所有。数据与社区内容仅用于学习交流和个人游戏参考，请勿用于商业用途。
 
 ## English
 
-A static, mobile-friendly scouting workbench for EA Sports FC 26 Career Mode: compare 18,405 players from the opening-day snapshot, diagnose your squad and get signing suggestions, browse community reputation lists, and read real player discussions from Xiaoheihe, Baidu Tieba and Reddit (80 posts / 2,357 comments) with player mentions linked back to the database. Pure HTML/CSS/JS, no build step, no backend. Includes a local transfer shortlist / favorites cart (with budget totals, CSV export and persistence in localStorage). Not affiliated with EA.
+A static, mobile-friendly scouting workbench for EA Sports FC 26 Career Mode: compare 18,405 players from the opening-day snapshot, diagnose your squad and get signing suggestions, browse community reputation lists, and read real player discussions from Xiaoheihe, Baidu Tieba, Reddit and Bilibili (142 posts/videos, 2,528 comments; Xiaohongshu is not included because its web endpoints require login) with player mentions linked back to the database. Pure HTML/CSS/JS, no build step, no backend. Includes a local transfer shortlist / favorites cart (with budget totals, CSV export and persistence in localStorage). Not affiliated with EA.
