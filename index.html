@@ -633,6 +633,7 @@ body.light .cloud-wx{color:#fff}
 .cloud-code-row .cloud-input{flex:1;min-width:0}
 .cloud-send{flex:0 0 auto;white-space:nowrap}
 .cloud-login{width:100%;margin-top:12px;padding:10px;font-size:13px}
+.cloud-body a.cloud-login{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .cloud-note{font-size:10.5px;color:var(--dim);line-height:1.55;margin:10px 0 0}
 .cloud-user{display:flex;align-items:center;gap:11px;margin-bottom:4px}
 .cloud-avatar{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#08131c}
@@ -2326,6 +2327,7 @@ const CLOUD_CFG = {
 const CLOUD_TABLE = 'fc26_player_lists';
 const CLOUD_SDK_CDN = 'https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js';
 const CLOUD_SDK_LOCAL = 'data/workbuddy-cloud-sdk.global.js';
+const CLOUD_PUBLIC_URL = 'https://fc26-scout.app.workbuddy.host/?sharecode=VVH6UMSRM5';
 let cloud = null, cloudSdkState = 'idle';
 let cloudUser = null, cloudStatus = 'local', cloudLastErr = '', cloudLastSync = 0;
 let cloudApplying = false, cloudPushing = false, cloudPushAgain = false, cloudPushTimer = 0, cloudLoadingAll = false;
@@ -2353,9 +2355,15 @@ function cloudUserSub(u) {
   if (uid) { const s = String(uid); return '账号 ' + s.slice(0, 8) + (s.length > 8 ? '…' : ''); }
   return '';
 }
+function cloudHostAllowed() {
+  try {
+    const u = new URL(location.href);
+    return (u.protocol === 'https:' || u.protocol === 'http:') && u.origin === new URL(CLOUD_CFG.endpoint).origin;
+  } catch (e) { return false; }
+}
 function cloudErrMsg(e) {
   const msg = e && typeof e.message === 'string' ? e.message : (typeof e === 'string' ? e : '');
-  if (e && (e.kind === 'network' || e.kind === 'backend-unavailable')) return '网络或云服务暂时不可用，本地数据不受影响；稍后会自动重试。';
+  if (e && (e.kind === 'network' || e.kind === 'backend-unavailable')) return '网络或云服务暂时不可用，本地数据不受影响；请稍后重试。';
   if (e && (e.kind === 'unauthenticated' || e.code === 'invalid_grant')) return '登录状态已失效，请重新登录后再同步。';
   if (e && e.code === '42501') return '云端权限不足，本次改动未同步。';
   if (e && e.code === '42P01') return '云端数据表尚未就绪，请联系应用管理员。';
@@ -2365,6 +2373,7 @@ function cloudErrMsg(e) {
 function cloudStatusInfo() {
   if (cloudSdkState === 'idle' || cloudSdkState === 'loading') return { cls: 'busy', txt: '连接云端…', title: '正在连接云服务' };
   if (cloudSdkState === 'unavailable') return { cls: '', txt: '登录同步', title: '云服务组件未能加载，点击查看说明（本地功能不受影响）' };
+  if (cloudSdkState === 'foreign') return { cls: '', txt: '登录同步', title: '当前为镜像/本地页面，云同步请前往主站 fc26-scout.app.workbuddy.host（本页数据仅保存在本机）' };
   if (!cloudUser) return { cls: '', txt: '登录同步', title: '登录后同步转会名单 / 对比篮' };
   if (cloudStatus === 'syncing') return { cls: 'busy', txt: '同步中…', title: '正在同步转会名单与对比篮' };
   if (cloudStatus === 'error') return { cls: 'err', txt: '同步失败', title: '云同步失败，点击查看' };
@@ -2403,6 +2412,13 @@ function renderCloud() {
   if (cloudSdkState === 'idle' || cloudSdkState === 'loading') {
     if (titleEl) titleEl.textContent = '正在连接云端';
     cloudBody.innerHTML = `<div class="cloud-wait"><div class="cloud-spin"></div><span>正在连接云服务，稍等片刻…</span></div>`;
+    return;
+  }
+  if (cloudSdkState === 'foreign') {
+    if (titleEl) titleEl.textContent = '云同步请使用主站';
+    cloudBody.innerHTML = `<div class="cloud-intro"><div class="cloud-ico" aria-hidden="true">☁️</div><div><b>当前页面不是云同步主站</b><p>云同步的账号与数据只绑定在发布域名 <b>fc26-scout.app.workbuddy.host</b>；在 GitHub Pages 镜像或本地直接打开时，可以照常搜索、收藏、对比，但不能登录云端。</p></div></div>
+      <a class="btn cloud-login" id="cloudGoMain" href="${CLOUD_PUBLIC_URL}" target="_blank" rel="noopener">前往主站登录同步</a>
+      <p class="cloud-note">本页的转会名单与对比篮仍保存在当前浏览器，不受影响。想带到主站：先在「转会名单」点「备份名单」导出 JSON，再到主站点「导入备份」。主站页面内的名单与该主站域名下的浏览器存储互通。</p>`;
     return;
   }
   if (cloudSdkState === 'unavailable') {
@@ -2630,6 +2646,11 @@ function cloudLoadScript(src) {
 }
 async function cloudInit(retry) {
   if (cloudSdkState === 'ready' && cloud) { if (isCloudOpen()) renderCloud(); return; }
+  if (!cloudHostAllowed()) {
+    cloudSdkState = 'foreign'; cloudStatus = 'local'; cloudLastErr = '';
+    updateCloudBtn(); if (isCloudOpen()) renderCloud();
+    return;
+  }
   cloudSdkState = 'loading'; cloudLastErr = '';
   if (retry) cloudLoginErrMsg = '';
   updateCloudBtn(); if (isCloudOpen()) renderCloud();
