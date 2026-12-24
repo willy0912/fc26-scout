@@ -600,6 +600,60 @@ input.num-bad{border-color:var(--pink)!important;box-shadow:0 0 0 3px rgba(255,1
   .fav-head,.fav-tools{padding:10px 12px}
   .fav-tools .tip{margin-left:0;flex-basis:100%}
 }
+/* ---------- 云同步（账号登录 / 名单同步） ---------- */
+.cloud-btn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.cloud-btn .cb-dot{width:6px;height:6px;border-radius:50%;background:var(--dim);flex:0 0 6px}
+.cloud-btn.on .cb-dot{background:var(--accent);box-shadow:0 0 7px var(--accent)}
+.cloud-btn.err .cb-dot{background:var(--pink)}
+.cloud-btn.busy .cb-dot{background:var(--gold);animation:cbPulse 1s ease-in-out infinite}
+@keyframes cbPulse{50%{opacity:.3}}
+.cloud-sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(430px,calc(100vw - 28px));max-height:90vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 26px 80px rgba(0,0,0,.55);overscroll-behavior:contain}
+.cloud-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card);border-radius:16px 16px 0 0}
+.cloud-top b{font-size:14px}
+.cloud-body{padding:15px 16px 18px}
+.cloud-intro{display:flex;gap:11px;align-items:flex-start;margin-bottom:13px}
+.cloud-ico{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:linear-gradient(135deg,rgba(92,230,160,.22),rgba(92,199,255,.18));border:1px solid var(--line)}
+.cloud-intro b{font-size:13.5px}
+.cloud-intro p{margin:3px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.cloud-err{font-size:12px;color:var(--pink);line-height:1.5;margin:6px 0 0}
+.cloud-err:empty,.cloud-info:empty{display:none}
+.cloud-info{font-size:12px;color:var(--accent);line-height:1.5;margin:6px 0 0}
+.cloud-wx{width:100%;padding:10px;font-size:13px;display:flex;justify-content:center;gap:7px;margin-top:2px;background:#07c160;color:#fff}
+body.light .cloud-wx{color:#fff}
+.cloud-div{display:flex;align-items:center;gap:9px;margin:13px 0 9px;color:var(--dim);font-size:11px}
+.cloud-div:before,.cloud-div:after{content:'';flex:1;height:1px;background:var(--line)}
+.cloud-tabs{display:flex;gap:6px;margin:8px 0 10px}
+.cloud-tab{flex:1;padding:6px 8px;font-size:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--muted)}
+.cloud-tab.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.cloud-lbl{display:block;font-size:11.5px;color:var(--muted);margin:9px 0 4px}
+.cloud-input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:9px 11px;outline:none;font-size:13px;color:var(--txt)}
+.cloud-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(92,230,160,.12)}
+.cloud-input.bad{border-color:var(--pink)}
+.cloud-code-row{display:flex;gap:7px}
+.cloud-code-row .cloud-input{flex:1;min-width:0}
+.cloud-send{flex:0 0 auto;white-space:nowrap}
+.cloud-login{width:100%;margin-top:12px;padding:10px;font-size:13px}
+.cloud-note{font-size:10.5px;color:var(--dim);line-height:1.55;margin:10px 0 0}
+.cloud-user{display:flex;align-items:center;gap:11px;margin-bottom:4px}
+.cloud-avatar{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#08131c}
+.cloud-user b{font-size:14px;display:block;word-break:break-all}
+.cloud-uid{font-size:11px;color:var(--dim);margin-top:2px}
+.cloud-badge{margin-left:auto;font-size:11px;border-radius:12px;padding:3px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.cloud-badge.ok{color:var(--accent);border-color:rgba(92,230,160,.4)}
+.cloud-badge.err{color:var(--pink);border-color:rgba(255,118,151,.4)}
+.cloud-badge.busy{color:var(--gold);border-color:rgba(245,196,81,.4)}
+.cloud-status{font-size:11.5px;color:var(--muted);line-height:1.65;margin:9px 0 12px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+.cloud-status b{color:var(--txt)}
+.cloud-actions{display:flex;gap:8px}
+.cloud-actions .btn{flex:1;padding:9px;font-size:12.5px}
+.cloud-wait{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 0 18px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.6}
+.cloud-spin{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:blSpin .8s linear infinite}
+@media(max-width:640px){
+  .cloud-btn .cb-txt{display:none}
+  .cloud-btn{padding:6px 9px}
+  .cloud-sheet{width:100vw;height:100%;max-height:100%;border-radius:0;border-left:none;border-right:none;border-top:none;border-bottom:none}
+  .cloud-top{border-radius:0}
+}
 </style>
 </head>
 <body>
@@ -617,6 +671,7 @@ input.num-bad{border-color:var(--pink)!important;box-shadow:0 0 0 3px rgba(255,1
     <span class="pill m-hide">筛选结果 <b id="showCnt">-</b></span>
     <span class="pill">对比篮 <b id="basketCnt">0</b>/6</span>
     <span class="pill m-hide" id="favPill" style="cursor:pointer" title="打开转会名单"><span style="color:var(--gold)">★</span> 转会名单 <b id="favCnt">0</b></span>
+    <button class="icon-btn cloud-btn" id="cloudBtn" type="button" title="登录并同步转会名单 / 对比篮" aria-label="云同步"><span class="cb-dot" aria-hidden="true"></span><span class="cb-txt" id="cloudBtnTxt">登录同步</span></button>
     <button class="icon-btn" id="themeBtn" title="切换明暗">◐</button>
   </div>
 </header>
@@ -775,6 +830,14 @@ input.num-bad{border-color:var(--pink)!important;box-shadow:0 0 0 3px rgba(255,1
     <div id="repView" style="display:none"></div>
     <div id="forumView" style="display:none"></div>
   </main>
+</div>
+
+<div id="cloudModal" class="pm-modal" aria-hidden="true">
+  <div class="pm-back" data-cloud-close></div>
+  <div class="cloud-sheet" role="dialog" aria-modal="true" aria-labelledby="cloudTitle">
+    <div class="cloud-top"><span class="pm-tag">云同步</span><b id="cloudTitle">登录后同步转会名单</b><button type="button" class="pm-x" data-cloud-close>关闭</button></div>
+    <div class="cloud-body" id="cloudBody"></div>
+  </div>
 </div>
 
 <div id="rollToast" class="roll-toast" role="alert" aria-live="assertive">
@@ -1249,6 +1312,7 @@ function syncFavs(){
   });
   if(curTab==='fav') renderFav();
   else if(curTab==='list' && state.favOnly) renderList();
+  if(!cloudApplying) cloudSchedulePush();
 }
 function toggleFav(id){
   if(!byId[id]) return;
@@ -1773,7 +1837,7 @@ function renderForum(){
   el.innerHTML=html;
 }
 /* ---------- 事件 ---------- */
-function syncBasket(){try{localStorage.setItem('fc26_basket',JSON.stringify(basket));}catch(e){} renderBasket(); renderList(); if(curTab==='compare')renderCompare(); if(curTab==='squad')renderSquad(); if(curTab==='rep')renderRep(); if(curTab==='forum')renderForum(); if(curTab==='fav')renderFav();}
+function syncBasket(){try{localStorage.setItem('fc26_basket',JSON.stringify(basket));}catch(e){} renderBasket(); renderList(); if(curTab==='compare')renderCompare(); if(curTab==='squad')renderSquad(); if(curTab==='rep')renderRep(); if(curTab==='forum')renderForum(); if(curTab==='fav')renderFav(); if(!cloudApplying) cloudSchedulePush();}
 function toggleAdd(id){const i=basket.indexOf(id);if(i>=0)basket.splice(i,1);else{if(basket.length>=MAX_CMP){alert('最多同时对比 6 名球员');return;}basket.push(id);} syncBasket();}
 document.getElementById('listBody').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)toggleAdd(+b.dataset.add);});
 document.getElementById('mList').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)toggleAdd(+b.dataset.add);});
@@ -2252,6 +2316,545 @@ document.addEventListener('input',e=>{
     if(!teamSel.value) rollToast(`没有找到「${q.slice(0,24)}」这支球队，试试中文名、英文名、简称或联赛名（如 英乙）。`, true);
   });
 })();
+
+/* ---------- 云服务：账号登录 + 转会名单 / 对比篮同步（WorkBuddy Cloud Service） ---------- */
+const CLOUD_CFG = {
+  endpoint: 'https://fc26-scout.app.workbuddy.host',
+  oauthRelayBaseUrl: 'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
+  publishableKey: 'wbpk_tjHUMpvB861HiZx1NaaTUJ_pCzHsy0SgX2OP2MStKKIkUe6jFhk0yGf'
+};
+const CLOUD_TABLE = 'fc26_player_lists';
+const CLOUD_SDK_CDN = 'https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js';
+const CLOUD_SDK_LOCAL = 'data/workbuddy-cloud-sdk.global.js';
+let cloud = null, cloudSdkState = 'idle';
+let cloudUser = null, cloudStatus = 'local', cloudLastErr = '', cloudLastSync = 0;
+let cloudApplying = false, cloudPushing = false, cloudPushAgain = false, cloudPushTimer = 0, cloudLoadingAll = false;
+let cloudSnapFav = null, cloudSnapBasket = null;
+let cloudLoginErrMsg = '', cloudPhoneErr = '', cloudEmailErr = '', cloudInfoMsg = '', cloudLoginBusy = '';
+let cloudTab = 'phone';
+let pendingPhoneOtp = null, pendingEmailOtp = null;
+let cloudCodeLeft = 0, cloudCodeTimer = 0;
+const cloudDraft = { phone: '', pcode: '', email: '', ecode: '' };
+const cloudModal = document.getElementById('cloudModal');
+const cloudBody = document.getElementById('cloudBody');
+
+function cloudUserLabel(u) {
+  if (!u) return '';
+  if (u.name) return String(u.name);
+  if (u.phone) return '手机号用户';
+  if (u.email) return '邮箱用户';
+  return '已登录用户';
+}
+function cloudUserSub(u) {
+  if (!u) return '';
+  if (u.phone) { const s = String(u.phone); return '手机号 ' + s.slice(0, 3) + '****' + s.slice(-4); }
+  if (u.email) { const s = String(u.email); const i = s.indexOf('@'); return '邮箱 ' + (i > 1 ? s.slice(0, 2) + '***' + s.slice(i) : s); }
+  const uid = u.id || u.uid;
+  if (uid) { const s = String(uid); return '账号 ' + s.slice(0, 8) + (s.length > 8 ? '…' : ''); }
+  return '';
+}
+function cloudErrMsg(e) {
+  const msg = e && typeof e.message === 'string' ? e.message : (typeof e === 'string' ? e : '');
+  if (e && (e.kind === 'network' || e.kind === 'backend-unavailable')) return '网络或云服务暂时不可用，本地数据不受影响；稍后会自动重试。';
+  if (e && (e.kind === 'unauthenticated' || e.code === 'invalid_grant')) return '登录状态已失效，请重新登录后再同步。';
+  if (e && e.code === '42501') return '云端权限不足，本次改动未同步。';
+  if (e && e.code === '42P01') return '云端数据表尚未就绪，请联系应用管理员。';
+  if (e && e.code === '23505') return '云端已有相同记录。';
+  return msg || '云端请求失败，请稍后重试。';
+}
+function cloudStatusInfo() {
+  if (cloudSdkState === 'idle' || cloudSdkState === 'loading') return { cls: 'busy', txt: '连接云端…', title: '正在连接云服务' };
+  if (cloudSdkState === 'unavailable') return { cls: '', txt: '登录同步', title: '云服务组件未能加载，点击查看说明（本地功能不受影响）' };
+  if (!cloudUser) return { cls: '', txt: '登录同步', title: '登录后同步转会名单 / 对比篮' };
+  if (cloudStatus === 'syncing') return { cls: 'busy', txt: '同步中…', title: '正在同步转会名单与对比篮' };
+  if (cloudStatus === 'error') return { cls: 'err', txt: '同步失败', title: '云同步失败，点击查看' };
+  return { cls: 'on', txt: '已同步', title: '转会名单与对比篮已同步到云端，点击管理' };
+}
+function updateCloudBtn() {
+  const btn = document.getElementById('cloudBtn'); if (!btn) return;
+  const st = cloudStatusInfo();
+  btn.classList.toggle('on', st.cls === 'on');
+  btn.classList.toggle('err', st.cls === 'err');
+  btn.classList.toggle('busy', st.cls === 'busy');
+  const t = document.getElementById('cloudBtnTxt'); if (t) t.textContent = st.txt;
+  btn.title = st.title;
+  btn.setAttribute('aria-label', '云同步：' + st.txt);
+}
+function isCloudOpen() { return !!(cloudModal && cloudModal.classList.contains('on')); }
+function openCloudModal() {
+  if (!cloudModal) return;
+  cloudModal.classList.add('on'); cloudModal.setAttribute('aria-hidden', 'false');
+  renderCloud();
+}
+function closeCloudModal() {
+  if (!cloudModal) return;
+  cloudModal.classList.remove('on'); cloudModal.setAttribute('aria-hidden', 'true');
+}
+function cloudTabsHtml() {
+  const isPhone = cloudTab === 'phone';
+  return `<div class="cloud-tabs" role="tablist">
+    <button type="button" class="cloud-tab${isPhone ? ' on' : ''}" data-cloud-tab="phone" role="tab" aria-selected="${isPhone}">手机号</button>
+    <button type="button" class="cloud-tab${!isPhone ? ' on' : ''}" data-cloud-tab="email" role="tab" aria-selected="${!isPhone}">邮箱</button>
+  </div>`;
+}
+function renderCloud() {
+  if (!cloudBody) return;
+  const titleEl = document.getElementById('cloudTitle');
+  if (cloudSdkState === 'idle' || cloudSdkState === 'loading') {
+    if (titleEl) titleEl.textContent = '正在连接云端';
+    cloudBody.innerHTML = `<div class="cloud-wait"><div class="cloud-spin"></div><span>正在连接云服务，稍等片刻…</span></div>`;
+    return;
+  }
+  if (cloudSdkState === 'unavailable') {
+    if (titleEl) titleEl.textContent = '云服务暂不可用';
+    cloudBody.innerHTML = `<div class="cloud-intro"><div class="cloud-ico" aria-hidden="true">☁️</div><div><b>云同步组件未能加载</b><p>可能是网络受限或 CDN 被拦截。页面功能、转会名单和对比篮仍然保存在本机浏览器，不受影响。</p></div></div>
+      <div class="cloud-err">${esc(cloudLastErr || '')}</div>
+      <button type="button" class="btn cloud-login" id="cloudRetry">重新连接云服务</button>`;
+    return;
+  }
+  if (!cloudUser) {
+    if (titleEl) titleEl.textContent = '登录后同步转会名单';
+    const isPhone = cloudTab === 'phone';
+    const wxDisabled = cloudLoginBusy === 'wx' ? ' disabled' : '';
+    const phoneDisabled = cloudLoginBusy === 'phone' ? ' disabled' : '';
+    const emailDisabled = cloudLoginBusy === 'email' ? ' disabled' : '';
+    const sendDisabled = (cloudCodeLeft > 0 || cloudLoginBusy) ? ' disabled' : '';
+    const sendTxt = cloudCodeLeft > 0 ? `重新获取(${cloudCodeLeft}s)` : (cloudLoginBusy === 'send' ? '发送中…' : '获取验证码');
+    cloudBody.innerHTML = `
+      <div class="cloud-intro"><div class="cloud-ico" aria-hidden="true">☁️</div><div><b>换设备也能接着用</b><p>登录后，转会名单和对比篮会按账号同步到云端；不登录也能照常使用，数据只保存在本机浏览器。</p></div></div>
+      <div id="cloudLoginErr" class="cloud-err" role="alert">${esc(cloudLoginErrMsg)}</div>
+      <div class="cloud-info" id="cloudInfoMsg">${esc(cloudInfoMsg)}</div>
+      <button type="button" class="btn cloud-wx" id="cloudWxBtn"${wxDisabled}>微信登录</button>
+      <div class="cloud-div"><span>或使用验证码</span></div>
+      ${cloudTabsHtml()}
+      ${isPhone ? `
+      <label class="cloud-lbl" for="cloudPhone">手机号</label>
+      <input id="cloudPhone" class="cloud-input" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" autocomplete="tel" value="${esc(cloudDraft.phone)}">
+      <div class="cloud-err" id="cloudPhoneErr">${esc(cloudPhoneErr)}</div>
+      <label class="cloud-lbl" for="cloudCode">验证码</label>
+      <div class="cloud-code-row">
+        <input id="cloudCode" class="cloud-input" type="text" inputmode="numeric" maxlength="6" placeholder="6 位验证码" autocomplete="one-time-code" value="${esc(cloudDraft.pcode)}">
+        <button type="button" class="btn ghost cloud-send" id="cloudSendCode"${sendDisabled}>${esc(sendTxt)}</button>
+      </div>
+      <button type="button" class="btn cloud-login" id="cloudPhoneLogin"${phoneDisabled}>${cloudLoginBusy === 'phone' ? '登录中…' : '登录 / 注册'}</button>` : `
+      <label class="cloud-lbl" for="cloudEmail">邮箱</label>
+      <input id="cloudEmail" class="cloud-input" type="email" inputmode="email" maxlength="120" placeholder="name@example.com" autocomplete="email" value="${esc(cloudDraft.email)}">
+      <div class="cloud-err" id="cloudEmailErr">${esc(cloudEmailErr)}</div>
+      <label class="cloud-lbl" for="cloudECode">验证码</label>
+      <div class="cloud-code-row">
+        <input id="cloudECode" class="cloud-input" type="text" inputmode="numeric" maxlength="6" placeholder="6 位验证码" autocomplete="one-time-code" value="${esc(cloudDraft.ecode)}">
+        <button type="button" class="btn ghost cloud-send" id="cloudSendEmailCode"${sendDisabled}>${esc(sendTxt)}</button>
+      </div>
+      <button type="button" class="btn cloud-login" id="cloudEmailLogin"${emailDisabled}>${cloudLoginBusy === 'email' ? '登录中…' : '登录 / 注册'}</button>`}
+      <p class="cloud-note">未注册的手机号 / 邮箱验证后自动创建账号。登录即表示同意将转会名单与对比篮同步到本应用云服务。</p>`;
+    return;
+  }
+  if (titleEl) titleEl.textContent = '账号与同步';
+  const u = cloudUser;
+  const initial = (cloudUserLabel(u) || '用').trim().slice(0, 1) || '用';
+  const st = cloudStatusInfo();
+  const badgeCls = st.cls === 'on' ? 'ok' : st.cls === 'err' ? 'err' : st.cls === 'busy' ? 'busy' : '';
+  const last = cloudLastSync ? new Date(cloudLastSync).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) : '尚未同步';
+  cloudBody.innerHTML = `
+    <div class="cloud-user"><div class="cloud-avatar" aria-hidden="true">${esc(initial)}</div><div><b>${esc(cloudUserLabel(u))}</b><div class="cloud-uid">${esc(cloudUserSub(u))}</div></div><span class="cloud-badge ${badgeCls}">${esc(st.txt)}</span></div>
+    <div class="cloud-status">转会名单 <b>${favs.length}</b> 人 · 对比篮 <b>${basket.length}</b>/6 人<br>上次同步：${esc(last)}${cloudLastErr ? `<br><span style="color:var(--pink)">${esc(cloudLastErr)}</span>` : ''}</div>
+    <div class="cloud-actions"><button type="button" class="btn" id="cloudSyncNow"${cloudPushing ? ' disabled' : ''}>${cloudPushing ? '同步中…' : '立即同步'}</button><button type="button" class="btn ghost" id="cloudLogout">退出登录</button></div>
+    <p class="cloud-note">名单会保存在云端并在换设备登录后恢复；退出登录不会删除本机已有的名单。</p>`;
+}
+function startCloudCodeCountdown() {
+  if (cloudCodeTimer) clearInterval(cloudCodeTimer);
+  cloudCodeLeft = 60;
+  cloudCodeTimer = setInterval(() => {
+    cloudCodeLeft -= 1;
+    if (cloudCodeLeft <= 0) { cloudCodeLeft = 0; clearInterval(cloudCodeTimer); cloudCodeTimer = 0; }
+    const b = document.getElementById('cloudSendCode') || document.getElementById('cloudSendEmailCode');
+    if (b) { b.textContent = cloudCodeLeft > 0 ? `重新获取(${cloudCodeLeft}s)` : '重新获取'; b.disabled = !!(cloudCodeLeft > 0 || cloudLoginBusy); }
+  }, 1000);
+}
+function stopCloudCodeCountdown() {
+  if (cloudCodeTimer) { clearInterval(cloudCodeTimer); cloudCodeTimer = 0; }
+  cloudCodeLeft = 0;
+}
+function cloudRedirectUrl() {
+  const u = new URL(location.href);
+  u.pathname = '/';
+  ['code', 'state', 'provider'].forEach(k => u.searchParams.delete(k));
+  return u.toString();
+}
+async function cloudWechatLogin() {
+  if (!cloud || cloudLoginBusy) return;
+  cloudLoginErrMsg = ''; cloudInfoMsg = '';
+  cloudLoginBusy = 'wx'; renderCloud();
+  let res;
+  try { res = await cloud.auth.signInWithOAuth({ provider: 'wechat', redirectTo: cloudRedirectUrl() }); }
+  catch (e) { res = { error: e }; }
+  if (res.error) { cloudLoginBusy = ''; cloudLoginErrMsg = cloudErrMsg(res.error); renderCloud(); return; }
+  if (!res.data || !res.data.url) { cloudLoginBusy = ''; cloudLoginErrMsg = '未获取到微信登录地址，请稍后重试。'; renderCloud(); return; }
+  location.assign(res.data.url);
+}
+async function cloudSendPhoneCode() {
+  if (!cloud || cloudLoginBusy) return;
+  const phone = cloudDraft.phone.trim();
+  cloudPhoneErr = ''; cloudLoginErrMsg = ''; cloudInfoMsg = '';
+  if (!/^1\d{10}$/.test(phone)) {
+    cloudPhoneErr = '请输入正确的 11 位手机号';
+    const inp = document.getElementById('cloudPhone'); if (inp) inp.classList.add('bad');
+    const err = document.getElementById('cloudPhoneErr'); if (err) err.textContent = cloudPhoneErr;
+    const le = document.getElementById('cloudLoginErr'); if (le) le.textContent = '';
+    return;
+  }
+  if (cloudCodeLeft > 0) return;
+  cloudLoginBusy = 'send'; renderCloud();
+  let sent;
+  try { sent = await cloud.auth.sendOtp({ phone }); } catch (e) { sent = { error: e }; }
+  cloudLoginBusy = '';
+  if (sent.error) { cloudLoginErrMsg = cloudErrMsg(sent.error); renderCloud(); return; }
+  pendingPhoneOtp = { phone, verificationId: sent.data.verificationId, isExistingUser: sent.data.isExistingUser };
+  cloudInfoMsg = '验证码已发送，请查看短信并填写。';
+  renderCloud();
+  startCloudCodeCountdown();
+}
+async function cloudSubmitPhone() {
+  if (!cloud || cloudLoginBusy) return;
+  const phone = cloudDraft.phone.trim();
+  const code = cloudDraft.pcode.trim();
+  cloudLoginErrMsg = '';
+  const pending = pendingPhoneOtp;
+  if (!pending || pending.phone !== phone) { cloudLoginErrMsg = '请先为当前手机号获取验证码。'; renderCloud(); return; }
+  if (!code) { cloudLoginErrMsg = '请输入收到的验证码。'; renderCloud(); return; }
+  cloudLoginBusy = 'phone'; renderCloud();
+  let res;
+  try { res = await cloud.auth.verifyOtp({ phone: pending.phone, verificationId: pending.verificationId, isExistingUser: pending.isExistingUser, token: code }); }
+  catch (e) { res = { error: e }; }
+  cloudLoginBusy = '';
+  if (res.error) { cloudLoginErrMsg = cloudErrMsg(res.error); renderCloud(); return; }
+  const session = res.data;
+  if (!session || !session.user) { cloudLoginErrMsg = '登录未完成，请重试。'; renderCloud(); return; }
+  await cloudOnSignedIn(session);
+}
+async function cloudSendEmailCode() {
+  if (!cloud || cloudLoginBusy) return;
+  const email = cloudDraft.email.trim();
+  cloudEmailErr = ''; cloudLoginErrMsg = ''; cloudInfoMsg = '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    cloudEmailErr = '请输入正确的邮箱地址';
+    const inp = document.getElementById('cloudEmail'); if (inp) inp.classList.add('bad');
+    const err = document.getElementById('cloudEmailErr'); if (err) err.textContent = cloudEmailErr;
+    const le = document.getElementById('cloudLoginErr'); if (le) le.textContent = '';
+    return;
+  }
+  if (cloudCodeLeft > 0) return;
+  cloudLoginBusy = 'send'; renderCloud();
+  let sent;
+  try { sent = await cloud.auth.sendOtp({ email }); } catch (e) { sent = { error: e }; }
+  cloudLoginBusy = '';
+  if (sent.error) { cloudLoginErrMsg = cloudErrMsg(sent.error); renderCloud(); return; }
+  pendingEmailOtp = { email, verificationId: sent.data.verificationId, isExistingUser: sent.data.isExistingUser };
+  cloudInfoMsg = '验证码已发送，请查收邮箱（含垃圾邮件箱）。';
+  renderCloud();
+  startCloudCodeCountdown();
+}
+async function cloudSubmitEmail() {
+  if (!cloud || cloudLoginBusy) return;
+  const email = cloudDraft.email.trim();
+  const code = cloudDraft.ecode.trim();
+  cloudLoginErrMsg = '';
+  const pending = pendingEmailOtp;
+  if (!pending || pending.email !== email) { cloudLoginErrMsg = '请先为当前邮箱获取验证码。'; renderCloud(); return; }
+  if (!code) { cloudLoginErrMsg = '请输入收到的验证码。'; renderCloud(); return; }
+  cloudLoginBusy = 'email'; renderCloud();
+  let res;
+  try { res = await cloud.auth.verifyOtp({ email: pending.email, verificationId: pending.verificationId, isExistingUser: pending.isExistingUser, token: code }); }
+  catch (e) { res = { error: e }; }
+  cloudLoginBusy = '';
+  if (res.error) { cloudLoginErrMsg = cloudErrMsg(res.error); renderCloud(); return; }
+  const session = res.data;
+  if (!session || !session.user) { cloudLoginErrMsg = '登录未完成，请重试。'; renderCloud(); return; }
+  await cloudOnSignedIn(session);
+}
+async function cloudOnSignedIn(session) {
+  cloudUser = (session && session.user) || null;
+  cloudLoginErrMsg = ''; cloudInfoMsg = ''; cloudPhoneErr = ''; cloudEmailErr = ''; cloudLoginBusy = '';
+  pendingPhoneOtp = null; pendingEmailOtp = null; stopCloudCodeCountdown();
+  cloudDraft.phone = ''; cloudDraft.pcode = ''; cloudDraft.email = ''; cloudDraft.ecode = '';
+  cloudTab = 'phone';
+  cloudStatus = 'syncing'; cloudLastErr = '';
+  updateCloudBtn(); if (isCloudOpen()) renderCloud();
+  if (cloudUser) await cloudLoadAndMerge();
+}
+function cloudResetSignedOut(msg) {
+  cloudUser = null; cloudSnapFav = null; cloudSnapBasket = null;
+  cloudStatus = 'local'; cloudLastErr = ''; cloudLastSync = 0;
+  cloudPushing = false; cloudPushAgain = false; cloudLoadingAll = false;
+  if (cloudPushTimer) { clearTimeout(cloudPushTimer); cloudPushTimer = 0; }
+  if (msg) cloudLoginErrMsg = msg;
+  updateCloudBtn(); if (isCloudOpen()) renderCloud();
+}
+async function cloudHandleOAuthCallback() {
+  const url = new URL(location.href);
+  if (!url.searchParams.has('code') && !url.searchParams.has('error')) return false;
+  const provider = url.searchParams.get('provider');
+  let errMsg = '';
+  try {
+    if (provider !== 'wechat') {
+      errMsg = '授权回调缺少有效的登录方式，请重新登录。';
+    } else {
+      const fn = cloud.auth.handleWechatWebCallback;
+      if (typeof fn !== 'function') {
+        errMsg = '当前云服务组件版本不支持微信登录回调，请刷新页面后重试。';
+      } else {
+        const r = await fn.call(cloud.auth);
+        if (r && r.error) errMsg = r.error.message || '微信登录失败，请重试。';
+        else if (r && r.data && r.data.user) cloudUser = r.data.user;
+        else if (r && r.data && r.data.session && r.data.session.user) cloudUser = r.data.session.user;
+      }
+    }
+  } catch (e) { errMsg = cloudErrMsg(e); }
+  ['code', 'state', 'provider'].forEach(k => url.searchParams.delete(k));
+  try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch (e) {}
+  if (errMsg) { cloudLoginErrMsg = errMsg; return true; }
+  if (!cloudUser) { cloudLoginErrMsg = '登录未完成，请重新尝试。'; return true; }
+  await cloudOnSignedIn({ user: cloudUser });
+  return true;
+}
+function cloudLoadScript(src) {
+  return new Promise(resolve => {
+    const s = document.createElement('script');
+    s.src = src; s.async = true;
+    let done = false;
+    const finish = ok => { if (done) return; done = true; resolve(ok); };
+    s.onload = () => finish(!!(window.WorkBuddyCloud && window.WorkBuddyCloud.createWorkBuddyCloud));
+    s.onerror = () => { try { s.remove(); } catch (e) {} finish(false); };
+    document.head.appendChild(s);
+  });
+}
+async function cloudInit(retry) {
+  if (cloudSdkState === 'ready' && cloud) { if (isCloudOpen()) renderCloud(); return; }
+  cloudSdkState = 'loading'; cloudLastErr = '';
+  if (retry) cloudLoginErrMsg = '';
+  updateCloudBtn(); if (isCloudOpen()) renderCloud();
+  let ok = !!(window.WorkBuddyCloud && window.WorkBuddyCloud.createWorkBuddyCloud);
+  if (!ok) ok = await cloudLoadScript(CLOUD_SDK_CDN);
+  if (!ok) ok = await cloudLoadScript(CLOUD_SDK_LOCAL);
+  if (!ok) {
+    cloudSdkState = 'unavailable';
+    cloudLastErr = '云服务组件加载失败：请检查网络后点击重试；本地功能与名单存储不受影响。';
+    updateCloudBtn(); if (isCloudOpen()) renderCloud();
+    return;
+  }
+  try {
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CFG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CFG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CFG.publishableKey
+    });
+  } catch (e) {
+    cloudSdkState = 'unavailable';
+    cloudLastErr = '云服务初始化失败：' + (e && e.message ? e.message : '未知错误');
+    updateCloudBtn(); if (isCloudOpen()) renderCloud();
+    return;
+  }
+  cloudSdkState = 'ready';
+  try {
+    cloud.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_OUT') { if (cloudUser) cloudResetSignedOut(''); }
+      else if (session && session.user && !cloudUser) { cloudUser = session.user; updateCloudBtn(); if (isCloudOpen()) renderCloud(); }
+    });
+  } catch (e) {}
+  const hadCb = await cloudHandleOAuthCallback();
+  if (hadCb) {
+    updateCloudBtn();
+    if (cloudLoginErrMsg) openCloudModal(); else if (isCloudOpen()) renderCloud();
+    return;
+  }
+  try {
+    const r = await cloud.auth.getSession();
+    if (r.error) {
+      if (r.error.kind === 'unauthenticated' || r.error.code === 'invalid_grant') cloudUser = null;
+      else { cloudLastErr = cloudErrMsg(r.error); cloudStatus = 'error'; }
+    } else if (r.data && r.data.user) {
+      cloudUser = r.data.user;
+      await cloudLoadAndMerge();
+    } else {
+      cloudUser = null;
+    }
+  } catch (e) {
+    cloudLastErr = cloudErrMsg(e); cloudStatus = 'error';
+  }
+  updateCloudBtn();
+  if (isCloudOpen()) renderCloud();
+}
+function cloudBaseKey() { const u = cloudUser && (cloudUser.id || cloudUser.uid); return 'fc26_cloud_base_' + (u ? u : 'anon'); }
+function cloudLoadBase() {
+  try {
+    const raw = localStorage.getItem(cloudBaseKey()); if (!raw) return { fav: [], basket: [] };
+    const o = JSON.parse(raw) || {};
+    const clean = a => Array.isArray(a) ? [...new Set(a.map(Number).filter(id => byId[id]))] : [];
+    return { fav: clean(o.fav), basket: clean(o.basket) };
+  } catch (e) { return { fav: [], basket: [] }; }
+}
+function cloudSaveBase() {
+  if (!cloudUser) return;
+  try { localStorage.setItem(cloudBaseKey(), JSON.stringify({ fav: cloudSnapFav || [], basket: cloudSnapBasket || [] })); } catch (e) {}
+}
+function cloudMerge3(base, loc, remote) {
+  const universe = new Set([...base, ...loc, ...remote]);
+  const keep = new Set();
+  universe.forEach(id => {
+    const b = base.includes(id), l = loc.includes(id), r = remote.includes(id);
+    const lc = l !== b, rc = r !== b;
+    let v;
+    if (!lc && !rc) v = b;
+    else if (lc && !rc) v = l;
+    else if (!lc && rc) v = r;
+    else v = l || r;
+    if (v) keep.add(id);
+  });
+  const ordered = [], seen = new Set();
+  const add = id => { if (keep.has(id) && !seen.has(id)) { seen.add(id); ordered.push(id); } };
+  loc.forEach(add); remote.forEach(add); base.forEach(add);
+  return ordered;
+}
+function cloudSnapDiffers() {
+  if (!cloudSnapFav || !cloudSnapBasket) return false;
+  const eq = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  return !eq(favs, cloudSnapFav) || !eq(basket, cloudSnapBasket);
+}
+async function cloudLoadAndMerge() {
+  if (!cloud || !cloudUser || cloudLoadingAll) return false;
+  cloudLoadingAll = true; cloudStatus = 'syncing'; cloudLastErr = '';
+  updateCloudBtn(); if (isCloudOpen()) renderCloud();
+  let ok = false;
+  try {
+    const r = await cloud.database.from(CLOUD_TABLE).select('kind, player_id').order('created_at', { ascending: true });
+    if (r.error) throw r.error;
+    if (!cloudUser) return false;
+    const rows = Array.isArray(r.data) ? r.data : [];
+    const cFav = [], cBk = [], seenF = new Set(), seenB = new Set();
+    rows.forEach(row => {
+      const id = Number(row && row.player_id);
+      if (!byId[id]) return;
+      if (row.kind === 'fav') { if (!seenF.has(id)) { seenF.add(id); cFav.push(id); } }
+      else if (row.kind === 'basket') { if (!seenB.has(id)) { seenB.add(id); cBk.push(id); } }
+    });
+    cloudSnapFav = cFav; cloudSnapBasket = cBk;
+    const base = cloudLoadBase();
+    const mergedF = cloudMerge3(base.fav, favs, cFav);
+    const mergedB = cloudMerge3(base.basket, basket, cBk);
+    const newB = mergedB.slice(0, MAX_CMP);
+    const fChanged = mergedF.length !== favs.length || mergedF.some((x, i) => x !== favs[i]);
+    const bChanged = newB.length !== basket.length || newB.some((x, i) => x !== basket[i]);
+    if (fChanged || bChanged) {
+      cloudApplying = true;
+      try {
+        if (fChanged) { favs = mergedF; syncFavs(); }
+        if (bChanged) { basket = newB; syncBasket(); }
+      } finally { cloudApplying = false; }
+    }
+    cloudLoadingAll = false;
+    await cloudPushState();
+    ok = true;
+  } catch (e) {
+    cloudLastErr = cloudErrMsg(e); cloudStatus = 'error';
+    if (e && (e.kind === 'unauthenticated' || e.code === 'invalid_grant')) { cloudLoadingAll = false; cloudResetSignedOut(cloudLastErr); return false; }
+  } finally {
+    cloudLoadingAll = false;
+    if (!ok && cloudStatus === 'syncing') cloudStatus = 'error';
+    updateCloudBtn(); if (isCloudOpen()) renderCloud();
+  }
+  return ok;
+}
+async function cloudPushState() {
+  if (!cloud || !cloudUser) return;
+  if (cloudPushing) { cloudPushAgain = true; return; }
+  if (cloudSnapFav === null || cloudSnapBasket === null) return;
+  cloudPushing = true; cloudPushAgain = false;
+  cloudStatus = 'syncing'; cloudLastErr = '';
+  updateCloudBtn(); if (isCloudOpen()) renderCloud();
+  try {
+    const kinds = [['fav', favs, cloudSnapFav], ['basket', basket, cloudSnapBasket]];
+    for (const [kind, cur, snap] of kinds) {
+      const added = cur.filter(id => !snap.includes(id));
+      const removed = snap.filter(id => !cur.includes(id));
+      if (added.length) {
+        const ownerName = (cloudUser && cloudUser.name) ? String(cloudUser.name) : null;
+        const rows = added.map(id => ({ kind, player_id: id, owner_name: ownerName }));
+        const r = await cloud.database.from(CLOUD_TABLE).upsert(rows, { onConflict: 'owner_id,kind,player_id', ignoreDuplicates: true });
+        if (r.error) throw r.error;
+        if (kind === 'fav') cloudSnapFav = [...snap, ...added]; else cloudSnapBasket = [...snap, ...added];
+      }
+      if (removed.length) {
+        const r = await cloud.database.from(CLOUD_TABLE).delete().eq('kind', kind).in('player_id', removed).select();
+        if (r.error) throw r.error;
+        const newSnap = snap.filter(id => !removed.includes(id));
+        if (kind === 'fav') cloudSnapFav = newSnap; else cloudSnapBasket = newSnap;
+      }
+    }
+    cloudStatus = 'synced'; cloudLastSync = Date.now(); cloudLastErr = ''; cloudSaveBase();
+  } catch (e) {
+    cloudStatus = 'error'; cloudLastErr = cloudErrMsg(e);
+    if (e && (e.kind === 'unauthenticated' || e.code === 'invalid_grant')) {
+      cloudPushing = false; cloudResetSignedOut('登录已过期，请重新登录后同步；本地名单不受影响。');
+      if (isCloudOpen()) renderCloud();
+      return;
+    }
+  } finally {
+    cloudPushing = false;
+    updateCloudBtn(); if (isCloudOpen()) renderCloud();
+    if (cloudPushAgain) { cloudPushAgain = false; cloudSchedulePush(); }
+  }
+}
+function cloudSchedulePush() {
+  if (!cloud || !cloudUser || cloudSnapFav === null || cloudSnapBasket === null) return;
+  if (cloudPushTimer) clearTimeout(cloudPushTimer);
+  cloudPushTimer = setTimeout(() => { cloudPushTimer = 0; cloudPushState(); }, 350);
+}
+async function cloudSyncNow() {
+  if (!cloudUser || cloudLoadingAll) return;
+  await cloudLoadAndMerge();
+}
+async function cloudLogout() {
+  if (!cloud) return;
+  try { await cloud.auth.signOut(); } catch (e) {}
+  pendingPhoneOtp = null; pendingEmailOtp = null; stopCloudCodeCountdown();
+  cloudDraft.phone = ''; cloudDraft.pcode = ''; cloudDraft.email = ''; cloudDraft.ecode = '';
+  cloudInfoMsg = ''; cloudLoginErrMsg = ''; cloudPhoneErr = ''; cloudEmailErr = ''; cloudLoginBusy = '';
+  cloudResetSignedOut('');
+  updateCloudBtn(); if (isCloudOpen()) renderCloud();
+}
+(function bindCloudUi() {
+  const btn = document.getElementById('cloudBtn');
+  if (btn) btn.addEventListener('click', openCloudModal);
+  if (cloudModal) {
+    cloudModal.addEventListener('click', e => { if (e.target.closest('[data-cloud-close]')) closeCloudModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && isCloudOpen()) closeCloudModal(); });
+  }
+  if (cloudBody) {
+    cloudBody.addEventListener('input', e => {
+      const id = e.target.id;
+      if (id === 'cloudPhone') { cloudDraft.phone = e.target.value; cloudPhoneErr = ''; e.target.classList.remove('bad'); const el = document.getElementById('cloudPhoneErr'); if (el) el.textContent = ''; }
+      else if (id === 'cloudCode') { cloudDraft.pcode = e.target.value; }
+      else if (id === 'cloudEmail') { cloudDraft.email = e.target.value; cloudEmailErr = ''; e.target.classList.remove('bad'); const el = document.getElementById('cloudEmailErr'); if (el) el.textContent = ''; }
+      else if (id === 'cloudECode') { cloudDraft.ecode = e.target.value; }
+      const le = document.getElementById('cloudLoginErr'); if (le) { le.textContent = ''; cloudLoginErrMsg = ''; }
+    });
+    cloudBody.addEventListener('click', e => {
+      const tab = e.target.closest('[data-cloud-tab]');
+      if (tab) { const t = tab.dataset.cloudTab; if (t !== cloudTab) { cloudTab = t; cloudLoginErrMsg = ''; renderCloud(); } return; }
+      if (e.target.closest('#cloudWxBtn')) { cloudWechatLogin(); return; }
+      if (e.target.closest('#cloudSendCode')) { cloudSendPhoneCode(); return; }
+      if (e.target.closest('#cloudPhoneLogin')) { cloudSubmitPhone(); return; }
+      if (e.target.closest('#cloudSendEmailCode')) { cloudSendEmailCode(); return; }
+      if (e.target.closest('#cloudEmailLogin')) { cloudSubmitEmail(); return; }
+      if (e.target.closest('#cloudSyncNow')) { cloudSyncNow(); return; }
+      if (e.target.closest('#cloudLogout')) { cloudLogout(); return; }
+      if (e.target.closest('#cloudRetry')) { cloudInit(true); return; }
+    });
+  }
+  updateCloudBtn();
+})();
+cloudInit(false);
+
 
 renderBasket(); renderList(); updateFavBadges();
 const __bl=document.getElementById('bootLoad'); if(__bl) __bl.remove();
