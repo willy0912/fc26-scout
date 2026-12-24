@@ -27,17 +27,27 @@
 - 对比篮最多放 6 名球员，一键生成并排对比表：开档能力、成长曲线、位置适配、身价/周薪/合同、签人指数。
 - 「深度对比」用雷达图对比六维与关键属性，并给出优劣差异提示。
 
-### 3. 阵容诊断 & 补强推荐
+### 3. 转会名单（收藏 / 购物车）
+
+- 任意球员列表（桌面表格、移动端卡片、球员主页、社区口碑榜、论坛球员标签、阵容补强推荐、相似球员）都有 **☆ 收藏按钮**，点一下把看中的球员放进 **转会名单**，再点取消；顶部有「★ 转会名单 N」入口，标签页上带人数。
+- **转会名单** 标签页集中管理收藏的球员：头像、俱乐部 / 联赛 / 国籍 / 年龄 / 位置、OVR/POT、身价、周薪、解约金、合同到期、签人指数一目了然。
+- **预算统计**：自动汇总身价合计、周薪合计、解约金合计、平均年龄、平均开档 OVR、总成长空间，以及其中 ≤23 岁人数、无身价数据人数，方便按预算搭配购物车。
+- 支持 8 种排序（加入顺序 / 身价 / 周薪 / 开档 OVR / 潜力 POT / 签人指数 / 成长空间 / 年龄）；单条可「+ 对比」，也可一键把名单里（排序后）前 6 人加入对比篮进入深度对比。
+- 支持 **导出 CSV**（UTF-8 带 BOM，Excel 直接打开不乱码，含姓名、俱乐部、联赛、国籍、位置、年龄、OVR、POT、成长、身价、周薪、解约金、合同、最佳位置、签人指数）与一键清空（带确认）。
+- 「筛选条件」里新增 **仅看转会名单（我的收藏）** 复选框，可把收藏球员直接当短名单来筛选、排序、比较。
+- 名单保存在本机浏览器 `localStorage`（键 `fc26_favs`），刷新或下次打开仍在，与对比篮（`fc26_basket`）互不影响；也支持 `#fav` 直链。
+
+### 4. 阵容诊断 & 补强推荐
 
 - 载入你当前的球队阵容（或从示例球队开始），工具会按位置均衡、能力结构、年龄结构与合同风险给出诊断。
 - 结合开档库给出可执行的补强目标，以及球员之间的**相似球员**推荐，方便找替代方案或平价版本。
 
-### 4. 社区口碑榜
+### 5. 社区口碑榜
 
 - 汇总 10 份公开社区榜单/推荐名单，映射到库内 **153 名球员**，标注上榜次数与来源。
 - 可按榜单类别、来源筛选，与库内数值、身价直接交叉对照，快速识别「社区公认好用但数值不显眼」的球员。
 
-### 5. 论坛原帖（小黑盒 · 百度贴吧 · Reddit）
+### 6. 论坛原帖（小黑盒 · 百度贴吧 · Reddit）
 
 - 抓取三个来源的真实玩家讨论：**80 个精选帖 / 2,357 条评论**（小黑盒 31 帖、百度贴吧 17 帖、Reddit r/FifaCareers 与 r/EASportsFC 32 帖），其中选人/妖人/开档相关 68 帖。
 - 支持按来源、相关性筛选，按热度或回复数排序，关键词搜索帖子与评论，展开全文与整串评论。
@@ -46,7 +56,7 @@
 
 ![论坛原帖页](docs/preview_forum.png)
 
-### 6. 球员主页与头像
+### 7. 球员主页与头像
 
 - 点击任意球员姓名（球员名单、移动端卡片、社区口碑榜、论坛球员标签、深度对比、阵容补强推荐、相似球员）都会打开 **球员主页**：大头像、俱乐部/联赛/国籍/年龄/身高体重、12 项核心数据、六维雷达、位置适配评分、34 项详细属性、PlayStyles、球员角色与加速类型、开档后评分与角色变动、口碑来源、论坛讨论、相似球员。
 - 主页里可一键加入对比篮、在名单中定位，或点相似球员直接切换主页；支持 `#p<球员ID>` 直链打开（如 `#p277643`）。
@@ -54,7 +64,7 @@
 
 ![球员主页](docs/preview_profile.png)
 
-### 7. 无效输入提醒（弹窗「你输入了一个滚木」）
+### 8. 无效输入提醒（弹窗「你输入了一个滚木」）
 
 - 输入明显不合理的数据时，页面底部会滑出一个带滚木图标的提醒弹窗 **「你输入了一个滚木」**，副文案说明具体问题和已恢复的值：
   - 数字框越界 / 不是整数 / 负数 / 非数字（如 OVR 填 150、身价填 12.5、周薪填 -5、预算填 -3），失焦或回车时校验，自动退回上一次有效值（没有则回到「不限」），并让输入框抖动标红；
@@ -64,7 +74,7 @@
 - 彩蛋：在任意搜索框输入 `滚木`（或 `gunmu`、`the log`），会弹出金色版「你输入了一个滚木」——🪵 2 费 · 复仇滚木：对地面目标造成范围伤害，不参与筛选球员。
 - 自动消失（约 2.8–3.4 秒），不阻挡点击，支持 `prefers-reduced-motion` 关闭动画。
 
-### 8. 移动端适配
+### 9. 移动端适配
 
 - 390px 宽度下单列卡片、筛选控件自动换行、无横向溢出；手机浏览器可直接使用。
 
@@ -124,7 +134,7 @@ fc26-scout/
 **加载优化**：线上（http/https）通过 `fetch` 并行下载两份 `.gz`，用浏览器内置 `DecompressionStream` 解压后 `JSON.parse`，并用 Cache Storage 缓存压缩包（二次打开直接读本地缓存，不再下载）；首屏加载期间显示「正在加载 18,405 名球员的数据…」遮罩与实时下载进度（已下载 MB / 总 MB），下载卡住超过 30 秒没有新数据会自动中止并回退原始脚本。不支持 `DecompressionStream`、离线双击（`file://`）或 `.gz` 缺失时，自动回退为加载原始 `.js` 文件，功能完全一致。
 
 技术栈：原生 HTML + CSS + JavaScript，无框架、无第三方依赖、无后端。
-论坛搜索/筛选、对比篮、阵容诊断都在浏览器本地完成，数据文件由 `window.FC26_DATA` 与 `window.FC26_FORUM` 注入。
+论坛搜索/筛选、对比篮、阵容诊断、转会名单（收藏）都在浏览器本地完成，数据文件由 `window.FC26_DATA` 与 `window.FC26_FORUM` 注入；对比篮与转会名单分别保存在 `localStorage` 的 `fc26_basket` / `fc26_favs` 中。
 
 ---
 
@@ -135,7 +145,7 @@ fc26-scout/
 - 开档库更新：等待新的 SoFIFA 快照后重新导出 `data/fc26_data.js`（字段结构保持不变即可直接替换）。
 - 论坛原帖更新：重新抓取小黑盒、百度贴吧、Reddit 后按现有结构生成 `data/community_forum_posts.js`。
 
-替换 `data/` 下对应文件后，需要把新的 JSON 内容重新压成 `.gz`，并把 `index.html` 里加载器脚本中的版本号 `V='2026-12-24a'` 改一下（让浏览器丢弃旧缓存），再刷新页面即可。生成命令示例：
+替换 `data/` 下对应文件后，需要把新的 JSON 内容重新压成 `.gz`，并把 `index.html` 里加载器脚本中的版本号 `V='2026-12-24b'` 改一下（让浏览器丢弃旧缓存），再刷新页面即可。生成命令示例：
 
 ```bash
 node -e "const fs=require('fs'),z=require('zlib');const f=(src,p,out)=>{let t=fs.readFileSync(src,'utf8').trim().slice(p.length).replace(/;$/,'');JSON.parse(t);fs.writeFileSync(out,z.gzipSync(Buffer.from(t),{level:9}))};f('data/fc26_data.js','window.FC26_DATA=','data/fc26_data.gz');f('data/community_forum_posts.js','window.FC26_FORUM=','data/community_forum_posts.gz')"
@@ -149,6 +159,7 @@ node -e "const fs=require('fs'),z=require('zlib');const f=(src,p,out)=>{let t=fs
 - 部分论坛提到的球员因译名、转生或已退役/换届无法命中库内的名字（如 Gonzalo Plata、Gilberto Moya 等）会以未匹配状态显示。
 - 帖子图片内容无法文本化，只保留文字与评论。
 - 本工具不接入游戏进程，不会修改存档，也不提供任何联机功能。
+- 对比篮与转会名单保存在当前浏览器的 `localStorage`，不会跨设备同步；清除站点数据 / 浏览器缓存后会丢失。
 
 ---
 
@@ -158,4 +169,4 @@ node -e "const fs=require('fs'),z=require('zlib');const f=(src,p,out)=>{let t=fs
 
 ## English
 
-A static, mobile-friendly scouting workbench for EA Sports FC 26 Career Mode: compare 18,405 players from the opening-day snapshot, diagnose your squad and get signing suggestions, browse community reputation lists, and read real player discussions from Xiaoheihe, Baidu Tieba and Reddit (80 posts / 2,357 comments) with player mentions linked back to the database. Pure HTML/CSS/JS, no build step, no backend. Not affiliated with EA.
+A static, mobile-friendly scouting workbench for EA Sports FC 26 Career Mode: compare 18,405 players from the opening-day snapshot, diagnose your squad and get signing suggestions, browse community reputation lists, and read real player discussions from Xiaoheihe, Baidu Tieba and Reddit (80 posts / 2,357 comments) with player mentions linked back to the database. Pure HTML/CSS/JS, no build step, no backend. Includes a local transfer shortlist / favorites cart (with budget totals, CSV export and persistence in localStorage). Not affiliated with EA.
