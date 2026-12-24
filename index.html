@@ -517,6 +517,22 @@ section.h2title::before{content:"";width:4px;height:17px;border-radius:3px;backg
   .rep-person .rp-av img,.rep-person .rp-av .avatar-fb{width:20px;height:20px}
   .pm-sim .sm2{white-space:normal}
 }
+.roll-toast{position:fixed;left:50%;bottom:26px;z-index:400;display:flex;align-items:center;gap:12px;max-width:min(520px,calc(100vw - 24px));padding:12px 18px 12px 12px;border-radius:16px;background:var(--card2);border:1px solid rgba(245,196,81,.55);box-shadow:0 16px 44px rgba(0,0,0,.5);opacity:0;transform:translate(-50%,28px) scale(.96);pointer-events:none;transition:opacity .2s ease,transform .3s cubic-bezier(.2,1.25,.4,1)}
+.roll-toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.roll-toast.bad{border-color:rgba(255,118,151,.65)}
+.rt-ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;font-size:23px;line-height:1;border-radius:12px;background:radial-gradient(circle at 30% 25%,rgba(245,196,81,.38),rgba(245,196,81,.06));border:1px solid rgba(245,196,81,.35)}
+.roll-toast.bad .rt-ico{background:radial-gradient(circle at 30% 25%,rgba(255,118,151,.36),rgba(255,118,151,.06));border-color:rgba(255,118,151,.4)}
+.roll-toast.on .rt-ico{animation:rtRoll .66s cubic-bezier(.3,1.35,.45,1)}
+@keyframes rtRoll{0%{transform:translateX(-52px) rotate(-560deg) scale(.55)}65%{transform:translateX(7px) rotate(24deg) scale(1.14)}100%{transform:translateX(0) rotate(0) scale(1)}}
+.rt-body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.rt-title{font-weight:800;font-size:14.5px;letter-spacing:.2px;color:var(--txt);line-height:1.35}
+.rt-title em{font-style:normal;color:var(--gold)}
+.roll-toast.bad .rt-title em{color:var(--pink)}
+.rt-msg{font-size:12.5px;color:var(--muted);line-height:1.5;word-break:break-word}
+input.num-bad{border-color:var(--pink)!important;box-shadow:0 0 0 3px rgba(255,118,151,.22)!important;animation:rtShake .32s}
+@keyframes rtShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+@media (max-width:640px){.roll-toast{bottom:16px;gap:10px;padding:10px 13px 10px 10px;border-radius:14px}.rt-ico{width:36px;height:36px;flex-basis:36px;font-size:20px;border-radius:10px}.rt-title{font-size:13.5px}.rt-msg{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.roll-toast{transition:opacity .15s}.roll-toast.on .rt-ico,input.num-bad{animation:none}}
 </style>
 </head>
 <body>
@@ -689,6 +705,13 @@ section.h2title::before{content:"";width:4px;height:17px;border-radius:3px;backg
   </main>
 </div>
 
+<div id="rollToast" class="roll-toast" role="alert" aria-live="assertive">
+  <div class="rt-ico" aria-hidden="true">🪵</div>
+  <div class="rt-body">
+    <div class="rt-title">你输入了一个<em>滚木</em></div>
+    <div class="rt-msg" id="rtMsg"></div>
+  </div>
+</div>
 <script src="data/fc26_data.js"></script>
 <script src="data/community_forum_posts.js"></script>
 <script>
@@ -1767,6 +1790,93 @@ document.getElementById('themeBtn').addEventListener('click',()=>{
   document.body.classList.toggle('light');
   try{localStorage.setItem('fc26_theme',document.body.classList.contains('light')?'light':'dark');}catch(e){}
 });
+
+/* ---------- 无效输入提醒：弹窗「你输入了一个滚木」 ---------- */
+let rtTimer=0, rtLastMsg='', rtLastAt=0;
+function rollToast(msg, bad){
+  const el=document.getElementById('rollToast'); if(!el) return;
+  const now=Date.now();
+  if(msg===rtLastMsg && now-rtLastAt<650) return;
+  rtLastMsg=msg; rtLastAt=now;
+  document.getElementById('rtMsg').textContent=msg||'';
+  el.classList.toggle('bad', !!bad);
+  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  clearTimeout(rtTimer);
+  rtTimer=setTimeout(()=>el.classList.remove('on'), bad?3400:2800);
+}
+const NUM_LABEL={minOvr:'开档 OVR ≥',minPot:'潜力 POT ≥',minGrow:'成长空间 ≥',minAge:'最小年龄',maxAge:'最大年龄',maxVal:'身价 ≤ €M',maxWage:'周薪 ≤ €K',maxRc:'解约金 ≤ €M',sqBudget:'转会预算 €M',sqWage:'周薪上限 €K',sqAge:'年龄上限'};
+function numIssue(el){
+  const v=el.value;
+  if(v==='') return '';
+  if(el.validity.badInput) return '不是一个有效数字';
+  if(el.validity.stepMismatch) return '只收整数，小数不算数';
+  const n=+v;
+  if(!isFinite(n)) return '不是一个有效数字';
+  const mn=el.min!==''?+el.min:null, mx=el.max!==''?+el.max:null;
+  if(mn!==null&&mx!==null) return (n<mn||n>mx)?`需要是 ${mn}–${mx} 之间的整数`:'';
+  if(mn!==null&&n<mn) return mn===0?'不能是负数，最小为 0':`不能小于 ${mn}`;
+  if(mx!==null&&n>mx) return `不能大于 ${mx}`;
+  return '';
+}
+function ageRangeIssue(el){
+  if(el.id!=='minAge'&&el.id!=='maxAge') return '';
+  const a=document.getElementById('minAge').value, b=document.getElementById('maxAge').value;
+  if(a===''||b===''||+a<=+b) return '';
+  return {a,b};
+}
+function flagField(el){
+  el.classList.remove('num-bad'); void el.offsetWidth; el.classList.add('num-bad');
+  setTimeout(()=>el.classList.remove('num-bad'),950);
+}
+/* 聚焦时记住上一次有效值，便于把无效输入退回去 */
+document.addEventListener('focus',e=>{
+  const el=e.target;
+  if(!(el instanceof HTMLInputElement)||el.type!=='number') return;
+  if(el.value===''||(!numIssue(el)&&!ageRangeIssue(el))) el.dataset.prev=el.value;
+},true);
+/* 数字框：失焦/回车提交时校验，无效则弹「滚木」并恢复上一个有效值 */
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(!(el instanceof HTMLInputElement)||el.type!=='number') return;
+  const issue=numIssue(el), conflict=ageRangeIssue(el);
+  if(!issue&&!conflict){
+    if(!el.validity.badInput) el.dataset.prev=el.value;
+    return;
+  }
+  const label=NUM_LABEL[el.id]||'这个输入框';
+  const prev=(el.dataset.prev!==undefined?el.dataset.prev:'');
+  const back=prev===''?'「不限」':' '+prev;
+  el.value=prev;
+  flagField(el);
+  if(conflict) rollToast(`年龄区间无效：最小年龄 ${conflict.a} 大于最大年龄 ${conflict.b}，已把「${label}」改回${back}。`, true);
+  else rollToast(`「${label}」${issue}，已改回${back}。`, true);
+  el.dispatchEvent(new Event('input',{bubbles:true}));
+},true);
+/* 搜索框：只有标点/符号、超长或彩蛋词「滚木」时提醒（论坛搜索框会重绘，用捕获阶段委托） */
+function searchIssue(raw){
+  const v=(raw||'').trim();
+  if(!v) return '';
+  if(/^(滚木|滚木！|滚木!|gunmu|gun\s*mu|the\s*log)[!！。.~～]*$/i.test(v)) return 'egg';
+  if(!/[\p{L}\p{N}]/u.test(v)) return '这里只有标点或符号，没有球员、球队或关键词，清空就能回到完整列表。';
+  if(v.length>40) return `关键词有 ${v.length} 个字符，太长了（最多 40 个）；精简一下再搜。`;
+  return '';
+}
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(!(el instanceof HTMLInputElement)||!['q','sqTeamQ','fmQ'].includes(el.id)) return;
+  const issue=searchIssue(el.value); if(!issue) return;
+  if(issue==='egg') rollToast('🪵 2 费 · 复仇滚木：对地面目标造成范围伤害，不参与筛选球员；清空关键词即可继续。', false);
+  else rollToast(issue, true);
+},true);
+/* 阵容诊断的球队搜索：离开输入框仍无匹配时提醒 */
+(function(){
+  const tq=document.getElementById('sqTeamQ'); if(!tq) return;
+  tq.addEventListener('change',()=>{
+    const q=tq.value.trim(); if(!q) return;
+    if(searchIssue(q)) return;
+    if(!teamSel.value) rollToast(`没有找到「${q.slice(0,24)}」这支球队，试试中文名、英文名、简称或联赛名（如 英乙）。`, true);
+  });
+})();
 
 renderBasket(); renderList();
 if(location.hash==='#demo') document.getElementById('demoBtn').click();
