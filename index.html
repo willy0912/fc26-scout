@@ -533,9 +533,15 @@ input.num-bad{border-color:var(--pink)!important;box-shadow:0 0 0 3px rgba(255,1
 @keyframes rtShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
 @media (max-width:640px){.roll-toast{bottom:16px;gap:10px;padding:10px 13px 10px 10px;border-radius:14px}.rt-ico{width:36px;height:36px;flex-basis:36px;font-size:20px;border-radius:10px}.rt-title{font-size:13.5px}.rt-msg{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.roll-toast{transition:opacity .15s}.roll-toast.on .rt-ico,input.num-bad{animation:none}}
+#bootLoad{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:var(--bg);color:var(--muted);font-size:13px;letter-spacing:.2px}
+#bootLoad .bl-spin{width:36px;height:36px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:blSpin .8s linear infinite}
+#bootLoad b{color:var(--txt);font-weight:700}
+@keyframes blSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#bootLoad .bl-spin{animation-duration:2.4s}}
 </style>
 </head>
 <body>
+<div id="bootLoad" role="status" aria-live="polite"><div class="bl-spin" aria-hidden="true"></div><div><b>FC26 开档球探台</b> 正在加载 18,405 名球员的数据…</div></div>
 <header>
   <div class="brand">
     <div class="logo">FC26</div>
@@ -712,11 +718,80 @@ input.num-bad{border-color:var(--pink)!important;box-shadow:0 0 0 3px rgba(255,1
     <div class="rt-msg" id="rtMsg"></div>
   </div>
 </div>
-<script src="data/fc26_data.js"></script>
-<script src="data/community_forum_posts.js"></script>
+<script>
+(function(){
+  var V='2026-12-24a';
+  var GZ_DATA='data/fc26_data.gz', GZ_FORUM='data/community_forum_posts.gz', RAW_DATA='data/fc26_data.js', RAW_FORUM='data/community_forum_posts.js';
+  function raw(src){
+    return new Promise(function(res,rej){
+      var s=document.createElement('script');
+      s.src=src; s.async=false;
+      s.onload=function(){res();};
+      s.onerror=function(){rej(new Error('load '+src));};
+      document.head.appendChild(s);
+    });
+  }
+  async function gunzipText(u8){
+    if(typeof DecompressionStream==='undefined') throw new Error('no DecompressionStream');
+    var ds=new DecompressionStream('gzip');
+    var ab=await new Response(new Blob([u8]).stream().pipeThrough(ds)).arrayBuffer();
+    return new TextDecoder('utf-8').decode(ab);
+  }
+  async function cacheGet(k){
+    try{
+      if(typeof caches==='undefined') return null;
+      var c=await caches.open('fc26-data-'+V);
+      var r=await c.match(k);
+      if(!r) return null;
+      return new Uint8Array(await r.arrayBuffer());
+    }catch(e){ return null; }
+  }
+  async function cachePut(k,u8){
+    try{
+      if(typeof caches==='undefined') return;
+      var c=await caches.open('fc26-data-'+V);
+      await c.put(k,new Response(u8));
+    }catch(e){}
+  }
+  async function fetchGz(url){
+    var hit=await cacheGet(url);
+    if(hit) return hit;
+    var r=await fetch(url,{cache:'force-cache'});
+    if(!r.ok) throw new Error('http '+r.status);
+    var u8=new Uint8Array(await r.arrayBuffer());
+    cachePut(url,u8);
+    return u8;
+  }
+  async function loadData(){
+    if(window.FC26_DATA) return;
+    if(location.protocol==='file:'){ await raw(RAW_DATA); return; }
+    try{
+      var txt=await gunzipText(await fetchGz(GZ_DATA));
+      window.FC26_DATA=JSON.parse(txt);
+      if(window.FC26_DATA) return;
+    }catch(e){ console.warn('[FC26] gz 数据加载失败，回退原始脚本', e); }
+    await raw(RAW_DATA);
+  }
+  async function loadForum(){
+    if(window.FC26_FORUM) return;
+    if(location.protocol==='file:'){ await raw(RAW_FORUM); return; }
+    try{
+      var txt=await gunzipText(await fetchGz(GZ_FORUM));
+      window.FC26_FORUM=JSON.parse(txt);
+      if(window.FC26_FORUM) return;
+    }catch(e){ console.warn('[FC26] gz 论坛数据加载失败，回退原始脚本', e); }
+    await raw(RAW_FORUM);
+  }
+  window.__FC26_DATA_READY__=Promise.all([
+    loadData().catch(function(e){ console.warn('[FC26] data', e); }),
+    loadForum().catch(function(e){ console.warn('[FC26] forum', e); })
+  ]);
+})();
+</script>
 <script>
 (function(){
 "use strict";
+function fc26Boot(){
 const D = window.FC26_DATA;
 if(!D){ document.body.innerHTML='<div class="loading">未能加载 data/fc26_data.js，请确认文件与本页面在同一目录。</div>'; return; }
 const S=D.str, ROWS=D.rows, M=D.meta, SIX=M.six, ATTRS=M.attrs, POSKEYS=M.pos;
@@ -1879,11 +1954,15 @@ document.addEventListener('input',e=>{
 })();
 
 renderBasket(); renderList();
+const __bl=document.getElementById('bootLoad'); if(__bl) __bl.remove();
 if(location.hash==='#demo') document.getElementById('demoBtn').click();
 if(location.hash==='#squad') switchTab('squad');
 if(location.hash==='#rep') switchTab('rep');
 if(location.hash==='#forum') switchTab('forum');
 if(/^#p\d+$/.test(location.hash)) openPlayer(+location.hash.slice(2));
+}
+const __rdy=window.__FC26_DATA_READY__;
+if(__rdy&&typeof __rdy.then==='function') __rdy.then(fc26Boot,fc26Boot); else fc26Boot();
 })();
 </script>
 </body>

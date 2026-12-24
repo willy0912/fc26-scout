@@ -109,14 +109,19 @@ python -m http.server 8080
 fc26-scout/
 ├─ index.html                      # 全部界面、样式与交互逻辑（单文件）
 ├─ data/
-│  ├─ fc26_data.js                 # 18,405 人开档库 + PlayStyles + Roles + 口碑榜
-│  └─ community_forum_posts.js     # 三源论坛精选帖与评论、球员提及索引
+│  ├─ fc26_data.js                 # 18,405 人开档库 + PlayStyles + Roles + 口碑榜（file:// 离线时直接加载）
+│  ├─ fc26_data.gz                 # 同上内容的纯 JSON gzip 压缩包（9.0MB → 2.4MB，网页线上加载用）
+│  ├─ community_forum_posts.js     # 三源论坛精选帖与评论、球员提及索引
+│  ├─ community_forum_posts.gz     # 同上内容的纯 JSON gzip 压缩包（0.31MB → 0.15MB）
+│  └─ avatars/                     # 443 名重点球员的本地头像缓存（PNG）
 ├─ docs/
 │  ├─ preview_home.png
 │  ├─ preview_forum.png
 │  └─ community_forum_digest.md    # 社区讨论汇总文档
 └─ README.md
 ```
+
+**加载优化**：线上（http/https）通过 `fetch` 并行下载两份 `.gz`，用浏览器内置 `DecompressionStream` 解压后 `JSON.parse`，并用 Cache Storage 缓存压缩包（二次打开直接读本地缓存，不再下载）；首屏加载期间显示「正在加载 18,405 名球员的数据…」遮罩。不支持 `DecompressionStream`、离线双击（`file://`）或 `.gz` 缺失时，自动回退为加载原始 `.js` 文件，功能完全一致。
 
 技术栈：原生 HTML + CSS + JavaScript，无框架、无第三方依赖、无后端。
 论坛搜索/筛选、对比篮、阵容诊断都在浏览器本地完成，数据文件由 `window.FC26_DATA` 与 `window.FC26_FORUM` 注入。
@@ -130,7 +135,11 @@ fc26-scout/
 - 开档库更新：等待新的 SoFIFA 快照后重新导出 `data/fc26_data.js`（字段结构保持不变即可直接替换）。
 - 论坛原帖更新：重新抓取小黑盒、百度贴吧、Reddit 后按现有结构生成 `data/community_forum_posts.js`。
 
-替换 `data/` 下对应文件、刷新页面即可，无需改动 `index.html`。
+替换 `data/` 下对应文件后，需要把新的 JSON 内容重新压成 `.gz`，并把 `index.html` 里加载器脚本中的版本号 `V='2026-12-24a'` 改一下（让浏览器丢弃旧缓存），再刷新页面即可。生成命令示例：
+
+```bash
+node -e "const fs=require('fs'),z=require('zlib');const f=(src,p,out)=>{let t=fs.readFileSync(src,'utf8').trim().slice(p.length).replace(/;$/,'');JSON.parse(t);fs.writeFileSync(out,z.gzipSync(Buffer.from(t),{level:9}))};f('data/fc26_data.js','window.FC26_DATA=','data/fc26_data.gz');f('data/community_forum_posts.js','window.FC26_FORUM=','data/community_forum_posts.gz')"
+```
 
 ---
 
