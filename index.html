@@ -541,7 +541,7 @@ input.num-bad{border-color:var(--pink)!important;box-shadow:0 0 0 3px rgba(255,1
 </style>
 </head>
 <body>
-<div id="bootLoad" role="status" aria-live="polite"><div class="bl-spin" aria-hidden="true"></div><div><b>FC26 开档球探台</b> 正在加载 18,405 名球员的数据…</div></div>
+<div id="bootLoad" role="status" aria-live="polite"><div class="bl-spin" aria-hidden="true"></div><div id="blText"><b>FC26 开档球探台</b> 正在加载 18,405 名球员的数据…</div></div>
 <header>
   <div class="brand">
     <div class="logo">FC26</div>
@@ -720,8 +720,11 @@ input.num-bad{border-color:var(--pink)!important;box-shadow:0 0 0 3px rgba(255,1
 </div>
 <script>
 (function(){
-  var V='2026-12-24a';
+  var V='2026-12-24b';
   var GZ_DATA='data/fc26_data.gz', GZ_FORUM='data/community_forum_posts.gz', RAW_DATA='data/fc26_data.js', RAW_FORUM='data/community_forum_posts.js';
+  var blText=document.getElementById('blText');
+  function setLoadText(html){ if(blText) blText.innerHTML=html; }
+  function mb(n){ return (n/1048576).toFixed(1)+' MB'; }
   function raw(src){
     return new Promise(function(res,rej){
       var s=document.createElement('script');
@@ -753,12 +756,32 @@ input.num-bad{border-color:var(--pink)!important;box-shadow:0 0 0 3px rgba(255,1
       await c.put(k,new Response(u8));
     }catch(e){}
   }
-  async function fetchGz(url){
+  function timedRead(reader,ms){
+    return new Promise(function(res,rej){
+      var done=false;
+      var tm=setTimeout(function(){ if(!done){ done=true; rej(new Error('读取超时')); } }, ms);
+      reader.read().then(function(r){ if(!done){ done=true; clearTimeout(tm); res(r); } }, function(e){ if(!done){ done=true; clearTimeout(tm); rej(e); } });
+    });
+  }
+  async function readAll(res,label,totalLabel){
+    if(!res.body||!res.body.getReader) return new Uint8Array(await res.arrayBuffer());
+    var reader=res.body.getReader(), total=+res.headers.get('content-length')||0, chunks=[], got=0;
+    while(true){
+      var step=await timedRead(reader,30000);
+      if(step.done) break;
+      chunks.push(step.value); got+=step.value.length;
+      if(label) setLoadText('<b>FC26 开档球探台</b> 正在下载'+totalLabel+' '+mb(got)+(total?' / '+mb(total):'')+'…');
+    }
+    var out=new Uint8Array(got), off=0;
+    for(var i=0;i<chunks.length;i++){ out.set(chunks[i],off); off+=chunks[i].length; }
+    return out;
+  }
+  async function fetchGz(url,label,totalLabel){
     var hit=await cacheGet(url);
     if(hit) return hit;
     var r=await fetch(url,{cache:'force-cache'});
     if(!r.ok) throw new Error('http '+r.status);
-    var u8=new Uint8Array(await r.arrayBuffer());
+    var u8=await readAll(r,label,totalLabel);
     cachePut(url,u8);
     return u8;
   }
@@ -766,17 +789,20 @@ input.num-bad{border-color:var(--pink)!important;box-shadow:0 0 0 3px rgba(255,1
     if(window.FC26_DATA) return;
     if(location.protocol==='file:'){ await raw(RAW_DATA); return; }
     try{
-      var txt=await gunzipText(await fetchGz(GZ_DATA));
+      var gz=await fetchGz(GZ_DATA,true,'球员库');
+      setLoadText('<b>FC26 开档球探台</b> 正在解压并载入 18,405 名球员…');
+      var txt=await gunzipText(gz);
       window.FC26_DATA=JSON.parse(txt);
       if(window.FC26_DATA) return;
     }catch(e){ console.warn('[FC26] gz 数据加载失败，回退原始脚本', e); }
+    setLoadText('<b>FC26 开档球探台</b> 正在加载 18,405 名球员的数据…');
     await raw(RAW_DATA);
   }
   async function loadForum(){
     if(window.FC26_FORUM) return;
     if(location.protocol==='file:'){ await raw(RAW_FORUM); return; }
     try{
-      var txt=await gunzipText(await fetchGz(GZ_FORUM));
+      var txt=await gunzipText(await fetchGz(GZ_FORUM,false));
       window.FC26_FORUM=JSON.parse(txt);
       if(window.FC26_FORUM) return;
     }catch(e){ console.warn('[FC26] gz 论坛数据加载失败，回退原始脚本', e); }

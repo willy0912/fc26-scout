@@ -121,7 +121,7 @@ fc26-scout/
 └─ README.md
 ```
 
-**加载优化**：线上（http/https）通过 `fetch` 并行下载两份 `.gz`，用浏览器内置 `DecompressionStream` 解压后 `JSON.parse`，并用 Cache Storage 缓存压缩包（二次打开直接读本地缓存，不再下载）；首屏加载期间显示「正在加载 18,405 名球员的数据…」遮罩。不支持 `DecompressionStream`、离线双击（`file://`）或 `.gz` 缺失时，自动回退为加载原始 `.js` 文件，功能完全一致。
+**加载优化**：线上（http/https）通过 `fetch` 并行下载两份 `.gz`，用浏览器内置 `DecompressionStream` 解压后 `JSON.parse`，并用 Cache Storage 缓存压缩包（二次打开直接读本地缓存，不再下载）；首屏加载期间显示「正在加载 18,405 名球员的数据…」遮罩与实时下载进度（已下载 MB / 总 MB），下载卡住超过 30 秒没有新数据会自动中止并回退原始脚本。不支持 `DecompressionStream`、离线双击（`file://`）或 `.gz` 缺失时，自动回退为加载原始 `.js` 文件，功能完全一致。
 
 技术栈：原生 HTML + CSS + JavaScript，无框架、无第三方依赖、无后端。
 论坛搜索/筛选、对比篮、阵容诊断都在浏览器本地完成，数据文件由 `window.FC26_DATA` 与 `window.FC26_FORUM` 注入。
