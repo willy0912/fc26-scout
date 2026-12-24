@@ -561,6 +561,7 @@ input.num-bad{border-color:var(--pink)!important;box-shadow:0 0 0 3px rgba(255,1
 .rep-person .fav-btn,.rec-item .fav-btn,.pm-sim .fav-btn{padding:2px 5px;font-size:11px;border-radius:5px}
 .fm-pchip .fav-btn{padding:1px 4px;font-size:10px;border-radius:5px;line-height:1.2}
 .btn.sm{padding:5px 10px;font-size:11.5px}
+.btn.fav-file{display:inline-flex;align-items:center;margin:0;cursor:pointer}
 .fav-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
 .fav-head{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap}
 .fav-head h2{font-size:15px;margin:0;font-weight:800;display:flex;align-items:center;gap:7px}
@@ -779,7 +780,7 @@ input.num-bad{border-color:var(--pink)!important;box-shadow:0 0 0 3px rgba(255,1
 <div id="rollToast" class="roll-toast" role="alert" aria-live="assertive">
   <div class="rt-ico" aria-hidden="true">🪵</div>
   <div class="rt-body">
-    <div class="rt-title">你输入了一个<em>滚木</em></div>
+    <div class="rt-title" id="rtTitle">你输入了一个<em>滚木</em></div>
     <div class="rt-msg" id="rtMsg"></div>
   </div>
 </div>
@@ -1270,7 +1271,7 @@ function renderFav(){
   const el=document.getElementById('favView'); if(!el) return;
   const list=favListSorted(), n=list.length;
   if(!n){
-    el.innerHTML=`<div class="fav-wrap"><div class="fav-empty"><div class="big-ico">🛒</div><b>转会名单还是空的</b><br>在球员名单、球员主页、社区口碑榜、补强推荐里点 <span style="color:var(--gold)">☆</span>，就能把看中的球员放进这里。<br>名单保存在本机浏览器，下次打开还在。</div></div>`;
+    el.innerHTML=`<div class="fav-wrap"><div class="fav-empty"><div class="big-ico">🛒</div><b>转会名单还是空的</b><br>在球员名单、球员主页、社区口碑榜、补强推荐里点 <span style="color:var(--gold)">☆</span>，就能把看中的球员放进这里。<br>名单保存在本机浏览器，下次打开还在；也可以用下面的按钮从备份文件导入。<div style="margin-top:14px"><label class="btn ghost sm fav-file" title="从备份文件恢复/合并转会名单">导入备份<input type="file" id="favImport" accept=".json,application/json" hidden></label></div></div></div>`;
     return;
   }
   const sumV=list.reduce((s,p)=>s+(p.value||0),0);
@@ -1322,6 +1323,8 @@ function renderFav(){
       <select id="favSortSel" aria-label="转会名单排序">${opts}</select>
       <button type="button" class="btn sm" data-fav-all>加入对比篮（最多 ${MAX_CMP} 人）</button>
       <button type="button" class="btn ghost sm" data-fav-csv>导出 CSV</button>
+      <button type="button" class="btn ghost sm" data-fav-json>备份名单</button>
+      <label class="btn ghost sm fav-file" title="从备份文件恢复/合并转会名单">导入备份<input type="file" id="favImport" accept=".json,application/json" hidden></label>
       <button type="button" class="btn ghost sm" data-fav-clear>清空名单</button>
       <span class="tip">按当前排序取前 ${MAX_CMP} 人进入对比篮</span>
     </div>
@@ -1337,6 +1340,35 @@ function exportFavsCsv(){
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='fc26_transfer_list.csv';
   document.body.appendChild(a); a.click(); setTimeout(()=>{try{URL.revokeObjectURL(a.href);}catch(e){}a.remove();},600);
+}
+/* 本地备份 / 导入转会名单（JSON，可用于换浏览器或换设备迁移） */
+const FAV_BAK_TITLE='转会名单备份';
+function exportFavsJson(){
+  const list=favListSorted();
+  if(!list.length){ rollToast('转会名单还是空的，先收藏几名球员再备份。', true, FAV_BAK_TITLE); return; }
+  const payload={app:'fc26-scout',type:'favs',v:1,exportedAt:new Date().toISOString(),players:list.map(p=>p.id)};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='fc26_transfer_list.json';
+  document.body.appendChild(a); a.click(); setTimeout(()=>{try{URL.revokeObjectURL(a.href);}catch(e){}a.remove();},600);
+  rollToast(`已导出 ${list.length} 名球员的名单备份，可在另一台设备的转会名单页「导入备份」。`, false, FAV_BAK_TITLE);
+}
+function importFavsJson(file){
+  if(!file) return;
+  if(file.size>512*1024){ rollToast('备份文件太大（超过 512 KB），不像是转会名单备份，未改动当前名单。', true, FAV_BAK_TITLE); return; }
+  const reader=new FileReader();
+  reader.onerror=()=>rollToast('读取备份文件失败，请重试；当前名单未改动。', true, FAV_BAK_TITLE);
+  reader.onload=()=>{
+    let data; try{ data=JSON.parse(String(reader.result||'')); }catch(e){ rollToast('备份文件不是有效的 JSON，当前名单未改动。', true, FAV_BAK_TITLE); return; }
+    const arr=Array.isArray(data)?data:(data&&Array.isArray(data.players)?data.players:null);
+    if(!arr){ rollToast('备份文件里没有找到球员名单（应为 players 数组），当前名单未改动。', true, FAV_BAK_TITLE); return; }
+    const ids=[...new Set(arr.map(Number).filter(n=>Number.isFinite(n)&&byId[n]))];
+    if(!ids.length){ rollToast('备份里的球员都不在当前数据库中，当前名单未改动。', true, FAV_BAK_TITLE); return; }
+    const before=favs.length;
+    ids.forEach(id=>{ if(!favs.includes(id)) favs.push(id); });
+    syncFavs();
+    rollToast(`已导入 ${ids.length} 名球员，转会名单新增 ${favs.length-before} 人，现在共 ${favs.length} 人。`, false, FAV_BAK_TITLE);
+  };
+  reader.readAsText(file,'utf-8');
 }
 
 /* ---------- 深度对比 ---------- */
@@ -1782,6 +1814,7 @@ document.getElementById('favView').addEventListener('click',e=>{
     basket=all.slice(0,MAX_CMP).map(p=>p.id); syncBasket(); switchTab('compare'); return;
   }
   if(e.target.closest('[data-fav-csv]')){ exportFavsCsv(); return; }
+  if(e.target.closest('[data-fav-json]')){ exportFavsJson(); return; }
   if(e.target.closest('[data-fav-clear]')){
     if(!favs.length) return;
     if(confirm(`确定清空转会名单里的 ${favs.length} 名球员吗？`)){ favs=[]; syncFavs(); }
@@ -1790,6 +1823,7 @@ document.getElementById('favView').addEventListener('click',e=>{
 });
 document.getElementById('favView').addEventListener('change',e=>{
   if(e.target && e.target.id==='favSortSel'){ favSort=e.target.value; renderFav(); }
+  if(e.target && e.target.id==='favImport'){ const f=e.target.files&&e.target.files[0]; e.target.value=''; importFavsJson(f); }
 });
 const favPillEl=document.getElementById('favPill');
 if(favPillEl) favPillEl.addEventListener('click',()=>switchTab('fav'));
@@ -2131,11 +2165,14 @@ document.getElementById('themeBtn').addEventListener('click',()=>{
 
 /* ---------- 无效输入提醒：弹窗「你输入了一个滚木」 ---------- */
 let rtTimer=0, rtLastMsg='', rtLastAt=0;
-function rollToast(msg, bad){
+const rtTitleEl=document.getElementById('rtTitle');
+const rtTitleDef=rtTitleEl?rtTitleEl.innerHTML:'';
+function rollToast(msg, bad, title){
   const el=document.getElementById('rollToast'); if(!el) return;
   const now=Date.now();
   if(msg===rtLastMsg && now-rtLastAt<650) return;
   rtLastMsg=msg; rtLastAt=now;
+  if(rtTitleEl){ if(title) rtTitleEl.textContent=title; else rtTitleEl.innerHTML=rtTitleDef; }
   document.getElementById('rtMsg').textContent=msg||'';
   el.classList.toggle('bad', !!bad);
   el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
